@@ -172,7 +172,8 @@ export function generatePlan(
   }
   if (pool.length < chunks.length) warnings.push(`Só ${pool.length} receitas atendem ao seu perfil, então alguns pratos se repetem.`)
 
-  const weight = (r: Recipe) => 1 + 1.5 * goalScore(r, profile, cat)
+  // Comida brasileira do dia a dia primeiro; adaptações de bases estrangeiras entram com peso menor.
+  const weight = (r: Recipe) => (1 + 1.5 * goalScore(r, profile, cat)) * (r.source ? 0.45 : 1)
   const chosen: Recipe[] = []
   for (let c = 0; c < chunks.length; c++) {
     const used = new Set(chosen.map((r) => r.id))

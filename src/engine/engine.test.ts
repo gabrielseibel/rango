@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { INGREDIENTS } from '../data/ingredients'
 import { RECIPES } from '../data/recipes'
+import { BR_RECIPES } from '../data/recipes-br'
 import { EXTRA_RECIPES } from '../data/recipes-extra'
 import { analyze, isUsable } from './community'
 import { makeCatalog, recipeStats } from './catalog'
@@ -211,6 +212,18 @@ describe('receitas da comunidade (API-receitas)', () => {
     expect(isUsable(semQtd)).toBe(false)
     const doce = analyze({ ...base, tipo: 'doce', receita: 'Bolo', ingredientes: '2 xícaras de farinha, 3 ovos, 1 xícara de açúcar', modo_preparo: '1. Misture. 2. Asse.' }, cat)
     expect(isUsable(doce)).toBe(false)
+  })
+})
+
+describe('clássicos brasileiros', () => {
+  it('estão no catálogo e o gerador prefere comida brasileira', () => {
+    expect(BR_RECIPES.length).toBeGreaterThanOrEqual(30)
+    let br = 0, total = 0
+    for (let seed = 1; seed <= 20; seed++) {
+      const { plan } = generatePlan(profile({ budget: 400 }), cat, 1, { rng: seeded(seed) })
+      for (const s of plan.slots) if (s.kind === 'cook') { total++; if (!cat.recipes[s.recipeId].source) br++ }
+    }
+    expect(br / total).toBeGreaterThan(0.6)
   })
 })
 

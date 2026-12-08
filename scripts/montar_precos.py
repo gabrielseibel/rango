@@ -111,6 +111,27 @@ R = {
     'queijo-coalho': (r'^queijo coalho', r'cubos|espeto|pop cheese|picante', 'pack', 400),
     'ricota': (r'^ricota|queijo ricota', r'creme de ricota|temperada|defumada', 'pack', 300),
     'tofu': (r'^tofu', r'hamburg|empan', 'pack', 250),
+    # clássicos brasileiros
+    'carne-seca': (r'carne seca|charque|jerked', r'desfiad.*pronta|pastel|farofa|escondidinho|patê', 'pack', 500),
+    'costela': (r'^costela (bovina|janela|minga|de boi|ripa|gaucha|bov)|^costela( kg|$)', r'suin|porco|defumad|temperad|sem osso.*fatiada', 'kg', None),
+    'figado': (r'^figado( bovino| de boi| bov| kg|$)', r'frango|galinha|suin', 'kg', None),
+    'linguica-toscana': (r'linguica (toscana|de pernil|suina|frescal|tipo toscana)', r'calabresa|defumad|frango|cuiabana|apimentada', 'kg', None),
+    'salsicha': (r'^salsicha', r'frango|peru|vegana|vegetal|light|lata|conserva|cocktail|viena', 'pack', 500),
+    'presunto': (r'^presunto', r'parma|cru\b|peru|tender|defumad', 'kg', None),
+    'bisteca': (r'^bisteca( suina| de porco| kg|$)|^bisteca suina', r'bovina|boi|temperad', 'kg', None),
+    'lombo': (r'^lombo( suino| de porco| kg|$)', r'bovino|defumad|canadense|temperad|fatiad|empanad|cubos|airfryer', 'kg', None),
+    'sardinha': (r'^sardinha( fresca| inteira| eviscerada| limpa| espalmada| kg|$)', r'lata|conserva|oleo|molho|enlatada', 'kg', None),
+    'sardinha-lata': (r'^sardinha .*(oleo|molho|tomate|lata|conserva)', r'pate|patê', 'pack', 125),
+    'fuba': (r'^fuba|farinha de milho (fina|amarela)', r'pronta|bolo|biscoito|frita|congelad|flocada|cuscuz', 'pack', 1000),
+    'trigo-quibe': (r'trigo .*(quibe|kibe)|bulgur', r'', 'pack', 500),
+    'hortela': (r'^hortela', ERVAS_SECAS + r'|karpinski|bala|\bcha\b|chiclete|essencia|seca|licor|pastilha', 'un', 50),
+    'repolho': (r'^repolho( verde| branco| kg|$)', r'roxo|organic|conserva|picado|bandeja|ralado', 'kg', None),
+    'chuchu': (r'^chuchu', r'conserva', 'kg', None),
+    'banana': (r'^banana (prata|caturra|nanica|catarina|branca|da prata)', r'terra|chips|passa|doce|desidrat|congelad|bala', 'kg', None),
+    'maionese': (r'^maionese', r'light|vegana|temperad|alho|verde|bacon|sache|limao|ervas|zero|azeite|picante', 'pack', 500),
+    'massa-lasanha': (r'massa (para |p |de )?lasanha|lasanha .*(massa|seca|pre-cozida)', r'pronta|congelad|bolonhesa|frango|queijos|presunto|sadia|seara|perdigao', 'pack', 500),
+    'pao-cachorro': (r'pao (para |de )?(cachorro|hot ?dog)', r'integral|mini', 'pack', 400),
+    'capeletti': (r'capeletti|cappelletti|agnolini', r'molho|sopa pronta', 'pack', 500),
 }
 
 SIZE = re.compile(r'(\d+(?:[.,]\d+)?)\s*(kg|kilo|quilo|g|gr|grs|gramas|l|lt|lts|litros?|ml)\b')

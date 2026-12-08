@@ -1,4 +1,5 @@
 import type { Equipment, Protein, Recipe } from '../engine/types'
+import { BR_RECIPES } from './recipes-br'
 import { EXTRA_RECIPES } from './recipes-extra'
 
 type E = Equipment | Equipment[]
@@ -199,6 +200,6 @@ const BASE_RECIPES: Recipe[] = [
     ['Refogue cebola e alho, junte o grão-de-bico.', 'Adicione o molho e cozinhe 5 min amassando alguns grãos.', 'Desligue e misture o creme de leite.', 'Sirva com arroz e batata palha.']),
 ]
 
-export const RECIPES: Recipe[] = [...BASE_RECIPES, ...EXTRA_RECIPES]
+export const RECIPES: Recipe[] = [...BASE_RECIPES, ...BR_RECIPES, ...EXTRA_RECIPES]
 
 export const RECIPE_MAP: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))

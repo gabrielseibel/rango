@@ -74,6 +74,11 @@ export const INGREDIENTS: Ingredient[] = [
   I('mostarda', 'Mostarda', 'mercearia', [66, 4, 5, 3.5], pack(200, 'frasco 200 g', 6), { aliases: ['mostarda dijon'] }),
   I('ketchup', 'Ketchup', 'mercearia', [110, 1.2, 26, 0.1], pack(380, 'frasco 380 g', 9)),
   I('cogumelo', 'Champignon', 'mercearia', [25, 2, 3, 0.4], pack(100, 'vidro 100 g drenado', 9), { aliases: ['champignon', 'cogumelos', 'cogumelo paris'] }),
+  I('fuba', 'Fubá', 'mercearia', [353, 7.2, 79, 1.9], pack(1000, 'pacote 1 kg', 6), { cupG: 120, aliases: ['fuba', 'farinha de milho fina', 'polenta', 'fuba mimoso'] }),
+  I('trigo-quibe', 'Trigo para quibe', 'mercearia', [342, 12, 76, 1.3], pack(500, 'pacote 500 g', 7), { cupG: 140, allergens: ['gluten'], aliases: ['trigo para kibe', 'trigo para quibe', 'bulgur', 'trigo fino'] }),
+  I('sardinha-lata', 'Sardinha (lata)', 'mercearia', [220, 25, 0, 13], pack(125, 'lata 125 g', 6), { origin: 'peixe', allergens: ['peixe'], aliases: ['sardinha em lata', 'sardinha em oleo', 'sardinha ao molho'] }),
+  I('maionese', 'Maionese', 'mercearia', [302, 0.6, 7.9, 30], pack(500, 'pote 500 g', 12), { cupG: 230, origin: 'ovo', allergens: ['ovo'], aliases: ['maionese'] }),
+  I('massa-lasanha', 'Massa para lasanha', 'mercearia', [371, 13, 75, 1.5], pack(500, 'pacote 500 g', 8), { allergens: ['gluten'], aliases: ['massa de lasanha', 'massa para lasanha', 'lasanha'] }),
   I('vinagre', 'Vinagre', 'mercearia', [18, 0, 0.6, 0], pack(750, 'garrafa 750 ml', 3.5), { staple: true }),
 
   // Hortifrúti
@@ -99,9 +104,14 @@ export const INGREDIENTS: Ingredient[] = [
   I('cheiro-verde', 'Cheiro-verde', 'hortifruti', [30, 2.8, 5, 0.6], pack(100, 'maço', 3), { aliases: ['salsinha', 'salsa', 'cebolinha', 'cheiro verde'] }),
   I('coentro', 'Coentro', 'hortifruti', [23, 2.1, 3.7, 0.5], pack(100, 'maço', 3)),
   I('gengibre', 'Gengibre', 'hortifruti', [80, 1.8, 18, 0.8], weight(20, 100)),
+  I('hortela', 'Hortelã', 'hortifruti', [40, 3.3, 8, 0.7], pack(50, 'maço', 3), { aliases: ['hortela'] }),
+  I('repolho', 'Repolho', 'hortifruti', [17, 0.9, 3.9, 0.1], unit(1000, 4, 'repolho', 'repolhos'), { unitG: 1000, cupG: 70, aliases: ['repolho verde', 'repolho branco'] }),
+  I('chuchu', 'Chuchu', 'hortifruti', [17, 0.7, 4.1, 0.1], unit(300, 5, 'chuchu', 'chuchus'), { unitG: 300 }),
+  I('banana', 'Banana-prata', 'hortifruti', [98, 1.3, 26, 0.1], unit(100, 6, 'banana', 'bananas'), { unitG: 100, aliases: ['banana prata', 'banana nanica', 'banana caturra', 'bananas'] }),
 
   // Padaria
   I('pao-frances', 'Pão francês', 'padaria', [300, 8, 58, 3.1], unit(50, 16, 'pão', 'pães'), { unitG: 50, allergens: ['gluten'], aliases: ['pao', 'paozinho', 'pao de sal'] }),
+  I('pao-cachorro', 'Pão de cachorro-quente', 'padaria', [290, 9, 52, 4], pack(400, 'pacote 8 un', 9), { unitG: 50, allergens: ['gluten'], aliases: ['pao de cachorro quente', 'pao de hot dog', 'pao para hot dog'] }),
   I('pao-hamburguer', 'Pão de hambúrguer', 'padaria', [270, 9, 49, 4], pack(240, 'pacote 4 un', 9), { unitG: 60, allergens: ['gluten'], aliases: ['pao de hamburguer', 'pao brioche'] }),
   I('tortilha', 'Tortilha (rap10)', 'padaria', [300, 8, 50, 7], pack(240, 'pacote 6 un', 10), { unitG: 40, allergens: ['gluten'], aliases: ['rap10', 'tortilla', 'wrap', 'pao folha'] }),
 
@@ -113,6 +123,13 @@ export const INGREDIENTS: Ingredient[] = [
   I('acem', 'Acém', 'acougue', [180, 19, 0, 11], weight(38), { origin: 'carne', aliases: ['carne de panela', 'musculo', 'paleta'] }),
   I('calabresa', 'Linguiça calabresa', 'acougue', [330, 15, 2, 29], pack(500, 'pacote 500 g', 18), { origin: 'carne', aliases: ['linguica', 'calabresa', 'linguica calabresa'] }),
   I('bacon', 'Bacon', 'acougue', [450, 12, 1, 45], pack(250, 'pacote 250 g', 13), { origin: 'carne', aliases: ['toucinho', 'panceta'] }),
+  I('carne-seca', 'Carne seca (charque)', 'acougue', [313, 27, 0, 22], pack(500, 'pacote 500 g', 28), { origin: 'carne', aliases: ['carne seca', 'charque', 'carne de sol', 'jabá'] }),
+  I('costela', 'Costela bovina', 'acougue', [358, 16.7, 0, 31.8], weight(30), { origin: 'carne', aliases: ['costela', 'costela bovina', 'costela de boi', 'costela minga'] }),
+  I('figado', 'Fígado bovino', 'acougue', [141, 20.7, 1.1, 5.4], weight(22), { origin: 'carne', aliases: ['figado', 'bife de figado', 'figado bovino'] }),
+  I('linguica-toscana', 'Linguiça toscana', 'acougue', [296, 16, 1, 26], weight(26), { origin: 'carne', aliases: ['linguica toscana', 'linguica de pernil', 'linguica fresca', 'linguica suina'] }),
+  I('bisteca', 'Bisteca suína', 'acougue', [200, 20, 0, 13], weight(24), { origin: 'carne', aliases: ['bisteca', 'bisteca suina', 'bisteca de porco', 'costeleta de porco'] }),
+  I('lombo', 'Lombo suíno', 'acougue', [176, 22, 0, 9], weight(30), { origin: 'carne', aliases: ['lombo', 'lombo suino', 'lombo de porco', 'pernil'] }),
+  I('sardinha', 'Sardinha fresca', 'acougue', [124, 21, 0, 4.5], weight(18), { origin: 'peixe', allergens: ['peixe'], aliases: ['sardinha', 'sardinhas', 'sardinha fresca'] }),
   I('tilapia', 'Filé de tilápia', 'acougue', [96, 20, 0, 1.7], weight(50), { origin: 'peixe', allergens: ['peixe'], aliases: ['tilapia', 'peixe', 'file de peixe', 'merluza', 'pescada'] }),
 
   // Congelados
@@ -128,6 +145,9 @@ export const INGREDIENTS: Ingredient[] = [
   I('parmesao', 'Queijo parmesão ralado', 'laticinios', [450, 36, 3, 30], pack(50, 'pacote 50 g', 7), { cupG: 90, ...LACT, aliases: ['parmesao', 'queijo ralado'] }),
   I('queijo-coalho', 'Queijo coalho', 'laticinios', [330, 26, 3, 24], pack(400, 'pacote 400 g', 22), { ...LACT, aliases: ['coalho'] }),
   I('ricota', 'Ricota', 'laticinios', [140, 12.6, 3.8, 8], pack(300, 'peça ~300 g', 9), { ...LACT }),
+  I('salsicha', 'Salsicha', 'laticinios', [257, 12, 3, 22], pack(500, 'pacote 500 g', 10), { origin: 'carne', unitG: 50, aliases: ['salsicha', 'salsichas', 'salsicha hot dog'] }),
+  I('presunto', 'Presunto', 'laticinios', [120, 15, 2, 5], weight(45, 50), { origin: 'carne', aliases: ['presunto', 'presunto cozido', 'presunto fatiado'] }),
+  I('capeletti', 'Capeletti', 'laticinios', [290, 11, 45, 7], pack(500, 'pacote 500 g', 16), { origin: 'carne', allergens: ['gluten', 'ovo'], aliases: ['capeletti', 'cappelletti', 'agnolini'] }),
   I('tofu', 'Tofu', 'laticinios', [76, 8, 2, 4.5], pack(250, 'bandeja 250 g', 10), { allergens: ['soja'] }),
 ]
 

@@ -555,6 +555,118 @@
     "opcoes": 2,
     "url": "https://www.brasao.com.br/avenida/produto/m/queijo-ricota-com-sal-veneza-kg-136229",
     "preco_kg": 14.99
+   },
+   "carne-seca": {
+    "produto": "Charque Paineira Dianteiro 250g",
+    "preco": 17.99,
+    "opcoes": 8,
+    "url": "https://www.brasao.com.br/avenida/produto/m/charque-paineira-dianteiro-250g-135582",
+    "tamanho_g": 250
+   },
+   "costela": {
+    "produto": "Costela Janela Do Chef Quadrada Kg",
+    "preco": 39.99,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/costela-janela-do-chef-quadrada-kg-139559",
+    "preco_kg": 39.99
+   },
+   "figado": {
+    "produto": "Figado Bovino Arvoredo Kg",
+    "preco": 19.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/figado-bovino-arvoredo-kg-131612",
+    "preco_kg": 19.99
+   },
+   "linguica-toscana": {
+    "produto": "Linguiça Toscana Frimesa 600g",
+    "preco": 14.99,
+    "opcoes": 13,
+    "url": "https://www.brasao.com.br/avenida/produto/m/linguica-toscana-frimesa-600g-137107",
+    "preco_kg": 24.98
+   },
+   "salsicha": {
+    "produto": "Salsicha Defumada Perdigão 500g",
+    "preco": 11.99,
+    "opcoes": 10,
+    "url": "https://www.brasao.com.br/avenida/produto/m/salsicha-defumada-perdigao-500g-140863",
+    "tamanho_g": 500
+   },
+   "presunto": {
+    "produto": "Presunto Pamplona Fatiado 400g",
+    "preco": 14.99,
+    "opcoes": 6,
+    "url": "https://www.brasao.com.br/avenida/produto/m/presunto-pamplona-fatiado-400g-22773",
+    "preco_kg": 37.48
+   },
+   "bisteca": {
+    "produto": "Bisteca Suina Sem Pele Resfriada Seara Kg",
+    "preco": 17.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/bisteca-suina-sem-pele-resfriada-seara-kg-131673",
+    "preco_kg": 17.99
+   },
+   "sardinha-lata": {
+    "produto": "Sardinha 88 Com Óleo 125g",
+    "preco": 7.49,
+    "opcoes": 9,
+    "url": "https://www.brasao.com.br/avenida/produto/m/sardinha-88-com-oleo-125g-4314",
+    "tamanho_g": 125
+   },
+   "fuba": {
+    "produto": "Fubá Media Sananduva 1kg (Polenta de Microondas)",
+    "preco": 4.29,
+    "opcoes": 6,
+    "url": "https://www.brasao.com.br/avenida/produto/m/fuba-media-sananduva-micoodas-1kg-21622",
+    "tamanho_g": 1000
+   },
+   "trigo-quibe": {
+    "produto": "Trigo Pra Kibe Zaeli 500g",
+    "preco": 10.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/trigo-pra-kibe-zaeli-500g-134972",
+    "tamanho_g": 500
+   },
+   "chuchu": {
+    "produto": "Chuchu Kg",
+    "preco": 5.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/chuchu-kg-125613",
+    "preco_kg": 5.99
+   },
+   "banana": {
+    "produto": "Banana Caturra Kg",
+    "preco": 6.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/banana-caturra-kg-125574",
+    "preco_kg": 6.99
+   },
+   "maionese": {
+    "produto": "Maionese Hellmann`s 200g",
+    "preco": 7.49,
+    "opcoes": 21,
+    "url": "https://www.brasao.com.br/avenida/produto/m/maionese-hellmanns-200g-4264",
+    "tamanho_g": 200
+   },
+   "massa-lasanha": {
+    "produto": "Massa De Lasanha Romena 500g",
+    "preco": 9.99,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/massa-de-lasanha-romena-500g-24358",
+    "tamanho_g": 500
+   },
+   "pao-cachorro": {
+    "produto": "Pão Hot Dog Bauducco 200g",
+    "preco": 7.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pao-hot-dog-bauducco-200g-36685",
+    "tamanho_g": 200
+   },
+   "capeletti": {
+    "produto": "Capeletti Quatro Queijos Mezzani 400g",
+    "preco": 14.99,
+    "opcoes": 8,
+    "url": "https://www.brasao.com.br/avenida/produto/m/capeletti-quatro-queijos-mezzani-400g-136836",
+    "tamanho_g": 400
    }
   },
   "comper": {
@@ -866,6 +978,62 @@
     "opcoes": 1,
     "url": "https://www.comper.com.br/categorias/laticinios-e-frios/queijos",
     "tamanho_g": 40
+   },
+   "linguica-toscana": {
+    "produto": "Linguiça Toscana Sadia Congelada 700g",
+    "preco": 19.99,
+    "opcoes": 15,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-suinas",
+    "preco_kg": 28.56
+   },
+   "salsicha": {
+    "produto": "Salsicha Aurora Hot Dog 500g",
+    "preco": 9.99,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/linguicas-e-salsichas",
+    "tamanho_g": 500
+   },
+   "bisteca": {
+    "produto": "Bisteca Suína Congelada Sadia Pacote 800g",
+    "preco": 13.98,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-suinas",
+    "preco_kg": 17.48
+   },
+   "sardinha-lata": {
+    "produto": "Sardinha Coqueiro Com Molho De Tomate 125g",
+    "preco": 7.99,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/mercearia/conservas-e-enlatados",
+    "tamanho_g": 125
+   },
+   "banana": {
+    "produto": "Banana Caturra",
+    "preco": 5.48,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/hortifruti/frutas",
+    "preco_kg": 5.48
+   },
+   "maionese": {
+    "produto": "Maionese Heinz Bisnaga 390g",
+    "preco": 17.99,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/cremes-prontos",
+    "tamanho_g": 390
+   },
+   "massa-lasanha": {
+    "produto": "Massa Para Lasanha Essasim 500g",
+    "preco": 8.79,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/mercearia/macarrao-e-sopa",
+    "tamanho_g": 500
+   },
+   "pao-cachorro": {
+    "produto": "Pão Para Hot Dog Bauducco 200g",
+    "preco": 9.49,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/padaria-e-confeitaria/paes",
+    "tamanho_g": 200
    }
   }
  }

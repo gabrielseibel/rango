@@ -35,7 +35,11 @@ Gancho de depuração no navegador: `window.__rango` (`state`, `dispatch`, `cat`
 ## Dados
 
 - `src/data/ingredients.ts`: preço médio estimado (R$, dez/2026), embalagem de compra, nutrição por 100 g, alérgenos e sinônimos.
-- `src/data/recipes.ts`: receitas brasileiras com 4 porções de base. O custo e os macros são derivados dos ingredientes.
+- `src/data/recipes.ts` + `src/data/recipes-br.ts`: receitas brasileiras escritas pelo Rango (4 porções de base): o prato feito
+  (arroz, feijão e ovo; bife a cavalo; fígado acebolado; bisteca com farofa), comida de panela (picadinho, frango ensopado,
+  vaca atolada, carreteiro, tropeiro, virado à paulista), massas e forno (lasanha à bolonhesa, nhoque, cachorro-quente de molho),
+  sopas e pratos do Sul (frango com polenta, sopa de capeletti). O custo e os macros são derivados dos ingredientes.
+- O gerador de cardápio dá preferência às receitas brasileiras; as adaptações de bases estrangeiras entram com peso menor.
 - `src/data/precos-chapeco.json`: **preços reais de Chapecó/SC**, um produto de referência por ingrediente,
   lidos dos sites do Brasão (loja Avenida) e do Comper (Chapecó Sul). Ingredientes sem preço coletado
   usam a estimativa e aparecem como "estimado" na lista.
