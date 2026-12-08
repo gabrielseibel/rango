@@ -1,0 +1,872 @@
+{
+ "cidade": "Chapecó/SC",
+ "mercados": {
+  "brasao": {
+   "nome": "Brasão Supermercados",
+   "loja": "Avenida",
+   "site": "https://www.brasao.com.br/avenida",
+   "coletado_em": "2026-12-08"
+  },
+  "comper": {
+   "nome": "Comper",
+   "loja": "Chapecó Sul (Palmital)",
+   "site": "https://www.comper.com.br",
+   "coletado_em": "2026-12-08"
+  }
+ },
+ "precos": {
+  "brasao": {
+   "arroz": {
+    "produto": "Arroz Premium Branco Urbano  1kg",
+    "preco": 5.99,
+    "opcoes": 5,
+    "url": "https://www.brasao.com.br/avenida/produto/m/arroz-premium-branco-urbano-1kg-6037",
+    "tamanho_g": 1000
+   },
+   "feijao": {
+    "produto": "Feijao Carioca Super Tozzo 1kg",
+    "preco": 9.49,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/feijao-carioca-super-tozzo-1kg-143411",
+    "tamanho_g": 1000
+   },
+   "feijao-preto": {
+    "produto": "Feijão Preto Azulão T1 1kg",
+    "preco": 7.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/feijao-preto-azulao-t1-1kg-5972",
+    "tamanho_g": 1000
+   },
+   "lentilha": {
+    "produto": "Lentilha Daki 300g",
+    "preco": 4.49,
+    "opcoes": 8,
+    "url": "https://www.brasao.com.br/avenida/produto/m/lentilha-daki-300g-143071",
+    "tamanho_g": 300
+   },
+   "grao-de-bico": {
+    "produto": "Grão De Bico Carol 500g",
+    "preco": 9.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/grao-de-bico-carol-500g-22815",
+    "tamanho_g": 500
+   },
+   "macarrao": {
+    "produto": "Massa Parati Com Ovos Parafuso 400g",
+    "preco": 5.49,
+    "opcoes": 51,
+    "url": "https://www.brasao.com.br/avenida/produto/m/massa-parati-com-ovos-parafuso-400g-136604",
+    "tamanho_g": 400
+   },
+   "macarrao-argolinha": {
+    "produto": "Massa Caseira Sopa Genuina 500g",
+    "preco": 6.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/massa-caseira-sopa-genuina-500g-17824",
+    "tamanho_g": 500
+   },
+   "farinha-trigo": {
+    "produto": "Farinha De Trigo Martelli 1kg",
+    "preco": 4.29,
+    "opcoes": 5,
+    "url": "https://www.brasao.com.br/avenida/produto/m/farinha-de-trigo-martelli-1kg-5500",
+    "tamanho_g": 1000
+   },
+   "farinha-rosca": {
+    "produto": "Farinha De Rosca Brasão 500g",
+    "preco": 9.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/farinha-de-rosca-brasao-500g-133538",
+    "tamanho_g": 500
+   },
+   "farinha-mandioca": {
+    "produto": "Farinha De Mandioca Amafil Ouro 1kg",
+    "preco": 7.69,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/farinha-de-mandioca-amafil-ouro-1kg-21745",
+    "tamanho_g": 1000
+   },
+   "flocao": {
+    "produto": "Flocão De Milho Urbano 500g",
+    "preco": 2.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/flocao-de-milho-urbano-500g-134556",
+    "tamanho_g": 500
+   },
+   "aveia": {
+    "produto": "Aveia Flocos Fino Soberana 500g",
+    "preco": 10.99,
+    "opcoes": 18,
+    "url": "https://www.brasao.com.br/avenida/produto/m/aveia-flocos-fino-soberana-500g-23529",
+    "tamanho_g": 500
+   },
+   "fermento": {
+    "produto": "Fermento Quimico Apti 100g",
+    "preco": 4.19,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/fermento-quimico-apti-100g-38969",
+    "tamanho_g": 100
+   },
+   "amido-milho": {
+    "produto": "Amido De Milho Apti Refil 500g",
+    "preco": 8.49,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/amido-de-milho-apti-refil-500g-17584",
+    "tamanho_g": 500
+   },
+   "oleo": {
+    "produto": "Óleo De Soja Soya 900ml",
+    "preco": 7.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/oleo-de-soja-soya-900ml-4543",
+    "tamanho_g": 900
+   },
+   "azeite": {
+    "produto": "Azeite Oliva Extra Virgem Canpez 500ml",
+    "preco": 39.99,
+    "opcoes": 28,
+    "url": "https://www.brasao.com.br/avenida/produto/m/azeite-oliva-extra-virgem-canpez-500ml-26363",
+    "tamanho_g": 500
+   },
+   "sal": {
+    "produto": "Sal Refinado Diana 1kg-Shelf 720-Diana Inativo",
+    "preco": 4.59,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/sal-refinado-diana-1kg-shelf-720-diana-inativo-3860",
+    "tamanho_g": 1000
+   },
+   "acucar": {
+    "produto": "Açúcar Refinado Doçula 1kg",
+    "preco": 3.99,
+    "opcoes": 6,
+    "url": "https://www.brasao.com.br/avenida/produto/m/acucar-refinado-docula-1kg-120017",
+    "tamanho_g": 1000
+   },
+   "pimenta-do-reino": {
+    "produto": "Pimenta Do Reino Q-Vita Refil 45g",
+    "preco": 7.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pimenta-do-reino-q-vita-refil-45g-34007",
+    "tamanho_g": 45
+   },
+   "paprica": {
+    "produto": "Condimento De Paprica Defumada Dcheffe 120g",
+    "preco": 8.99,
+    "opcoes": 12,
+    "url": "https://www.brasao.com.br/avenida/produto/m/condimento-de-paprica-defumada-dcheffe-120g-143128",
+    "tamanho_g": 120
+   },
+   "cominho": {
+    "produto": "Cominho Po Kitano 60g",
+    "preco": 12.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/cominho-po-kitano-60g-5597",
+    "tamanho_g": 60
+   },
+   "curry": {
+    "produto": "Curry Karpinski 85g",
+    "preco": 7.59,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/curry-karpinski-85g-20102",
+    "tamanho_g": 85
+   },
+   "acafrao": {
+    "produto": "Curcuma Lo Guapo 70g",
+    "preco": 9.99,
+    "opcoes": 6,
+    "url": "https://www.brasao.com.br/avenida/produto/m/curcuma-lo-guapo-70g-134198",
+    "tamanho_g": 70
+   },
+   "oregano": {
+    "produto": "Oregano Karpinski 18g",
+    "preco": 5.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/oregano-karpinski-18g-136445",
+    "tamanho_g": 18
+   },
+   "molho-tomate": {
+    "produto": "Passata De Tomate Salsaretti Rústica 500g",
+    "preco": 10.99,
+    "opcoes": 27,
+    "url": "https://www.brasao.com.br/avenida/produto/m/passata-de-tomate-salsaretti-rustica-500g-133386",
+    "tamanho_g": 500
+   },
+   "milho-lata": {
+    "produto": "Milho Verde Predilecta Sache170g",
+    "preco": 3.49,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/milho-verde-predilecta-sache170g-142472",
+    "tamanho_g": 170
+   },
+   "ervilha-lata": {
+    "produto": "Ervilha Predilecta Sache 170g",
+    "preco": 3.09,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/ervilha-predilecta-sache-170g-138895",
+    "tamanho_g": 170
+   },
+   "atum": {
+    "produto": "Atum 88 Ralado Natural 140g",
+    "preco": 8.99,
+    "opcoes": 31,
+    "url": "https://www.brasao.com.br/avenida/produto/m/atum-88-ralado-natural-140g-4059",
+    "tamanho_g": 140
+   },
+   "leite-coco": {
+    "produto": "Leite De Coco Serigy Vidro 500ml",
+    "preco": 9.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/leite-de-coco-serigy-vidro-500ml-137037",
+    "tamanho_g": 500
+   },
+   "batata-palha": {
+    "produto": "Batata Palha Master Cook Fina 70g",
+    "preco": 4.49,
+    "opcoes": 15,
+    "url": "https://www.brasao.com.br/avenida/produto/m/batata-palha-master-cook-fina-70g-21875",
+    "tamanho_g": 70
+   },
+   "shoyu": {
+    "produto": "Molho Soja Aji No Shoyu 150ml",
+    "preco": 4.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/molho-soja-aji-no-shoyu-150ml-1036",
+    "tamanho_g": 150
+   },
+   "amendoim": {
+    "produto": "Amendoim Crocante Dr. Nuts Tradicional 150g",
+    "preco": 8.99,
+    "opcoes": 17,
+    "url": "https://www.brasao.com.br/avenida/produto/m/amendoim-crocante-dr-nuts-tradicional-150g-35217",
+    "tamanho_g": 150
+   },
+   "dende": {
+    "produto": "Azeite Dende Cepera 200ml",
+    "preco": 15.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/azeite-dende-cepera-200ml-3930",
+    "tamanho_g": 200
+   },
+   "vinagre": {
+    "produto": "Vinagre Branco Vinagratto 750ml",
+    "preco": 2.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/vinagre-branco-vinagratto-750ml-3997",
+    "tamanho_g": 750
+   },
+   "mostarda": {
+    "produto": "Mostarda Amarela Oderich 365g",
+    "preco": 12.99,
+    "opcoes": 15,
+    "url": "https://www.brasao.com.br/avenida/produto/m/mostarda-amarela-oderich-365g-144405",
+    "tamanho_g": 365
+   },
+   "ketchup": {
+    "produto": "Catchup Oderich Tradicional 400g",
+    "preco": 9.49,
+    "opcoes": 17,
+    "url": "https://www.brasao.com.br/avenida/produto/m/catchup-oderich-tradicional-400g-4096",
+    "tamanho_g": 400
+   },
+   "cogumelo": {
+    "produto": "Champignons Aica 200g",
+    "preco": 18.99,
+    "opcoes": 9,
+    "url": "https://www.brasao.com.br/avenida/produto/m/champignons-aica-200g-4962",
+    "tamanho_g": 200
+   },
+   "alho": {
+    "produto": "Alho Roxo Nobre Debulhado Trebeschi 300g",
+    "preco": 15.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/alho-roxo-nobre-debulhado-trebeschi-300g-45357",
+    "preco_kg": 53.3
+   },
+   "cebola": {
+    "produto": "Cebola Embalada De Marchi 1kg",
+    "preco": 11.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/cebola-embalada-de-marchi-1kg-140716",
+    "preco_kg": 11.99
+   },
+   "cebola-roxa": {
+    "produto": "Cebola Roxa Kg",
+    "preco": 15.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/cebola-roxa-kg-125537",
+    "preco_kg": 15.99
+   },
+   "tomate": {
+    "produto": "Tomate Italiano Kg",
+    "preco": 24.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/tomate-italiano-kg-125515",
+    "preco_kg": 24.99
+   },
+   "batata": {
+    "produto": "Batata/Batatinha Monalisa Kg",
+    "preco": 8.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/batatinha-monalisa-kg-125525",
+    "preco_kg": 8.99
+   },
+   "batata-doce": {
+    "produto": "Batata Doce Roxa Kg",
+    "preco": 8.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/batata-doce-roxa-kg-125531",
+    "preco_kg": 8.99
+   },
+   "mandioca": {
+    "produto": "Aipim Con In Natura Sabores Da Terra 1kg",
+    "preco": 13.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/aipim-con-in-natura-sabores-da-terra-1kg-24449",
+    "tamanho_g": 1000
+   },
+   "cenoura": {
+    "produto": "Cenoura Kg",
+    "preco": 6.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/cenoura-kg-125516",
+    "preco_kg": 6.99
+   },
+   "berinjela": {
+    "produto": "Berinjela Kg",
+    "preco": 17.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/berinjela-kg-125519",
+    "preco_kg": 17.99
+   },
+   "abobora": {
+    "produto": "Abóbora Paulista Kg",
+    "preco": 7.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/abobora-paulista-kg-129213",
+    "preco_kg": 7.99
+   },
+   "brocolis": {
+    "produto": "Brócolis Ninja Juriatti Bandeja Und",
+    "preco": 7.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/brocolis-ninja-juriatti-bandeja-und-28253",
+    "tamanho_g": 400
+   },
+   "couve": {
+    "produto": "Couve Folha Manteiga Perusso Un",
+    "preco": 5.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/couve-folha-manteiga-perusso-un-145104",
+    "tamanho_g": 200
+   },
+   "alface": {
+    "produto": "Alface Mimosa Hidropônica  Zanoto Uni",
+    "preco": 5.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/alface-mimosa-hidroponica-zanoto-uni-37074",
+    "tamanho_g": 300
+   },
+   "pepino": {
+    "produto": "Pepino Kg",
+    "preco": 7.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pepino-kg-125576",
+    "preco_kg": 7.99
+   },
+   "pimentao": {
+    "produto": "Pimentão Verde Kg",
+    "preco": 19.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pimentao-verde-kg-125536",
+    "preco_kg": 19.99
+   },
+   "quiabo": {
+    "produto": "Quiabo Bandeja De Marchi 300g",
+    "preco": 9.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/quiabo-bandeja-de-marchi-300g-142",
+    "preco_kg": 33.3
+   },
+   "banana-terra": {
+    "produto": "Banana Da Terra Kg",
+    "preco": 14.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/banana-da-terra-kg-128851",
+    "preco_kg": 14.99
+   },
+   "limao": {
+    "produto": "Limão Tahiti Kg",
+    "preco": 16.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/limao-tahiti-kg-125528",
+    "preco_kg": 16.99
+   },
+   "cheiro-verde": {
+    "produto": "Cebolinha Verde Perusso Un",
+    "preco": 5.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/cebolinha-verde-perusso-un-145098",
+    "tamanho_g": 100
+   },
+   "gengibre": {
+    "produto": "Gengibre Kg",
+    "preco": 16.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/gengibre-kg-125530",
+    "preco_kg": 16.99
+   },
+   "pao-frances": {
+    "produto": "Pão Francês Brasão (50g) Kg",
+    "preco": 14.9,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pao-brasao-frances-assado-50g-kg-130928",
+    "preco_kg": 14.9
+   },
+   "pao-hamburguer": {
+    "produto": "Pão Hamburguer Brioche Pullman 520g",
+    "preco": 19.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pao-hamburguer-brioche-pullman-520g-139048",
+    "tamanho_g": 520
+   },
+   "tortilha": {
+    "produto": "Massa Rap 10 Tradicional 330g",
+    "preco": 17.99,
+    "opcoes": 4,
+    "url": "https://www.brasao.com.br/avenida/produto/m/massa-rap-10-tradicional-330g-3342",
+    "tamanho_g": 330
+   },
+   "peito-frango": {
+    "produto": "Filezinho Sassami Frango Lar Iqf 700g",
+    "preco": 14.99,
+    "opcoes": 10,
+    "url": "https://www.brasao.com.br/avenida/produto/m/filezinho-sassami-frango-lar-iqf-700g-34655",
+    "preco_kg": 21.41
+   },
+   "sobrecoxa": {
+    "produto": "Coxa e Sobrecoxa De Frango Dorsal Jaguar Kg",
+    "preco": 7.99,
+    "opcoes": 12,
+    "url": "https://www.brasao.com.br/avenida/produto/m/coxa-e-sobrecoxa-de-frango-porcao-dorsal-jaguar-kg-139816",
+    "preco_kg": 7.99
+   },
+   "carne-moida": {
+    "produto": "Carne Moída Bovina (recortes) Eurofrig Kg",
+    "preco": 39.99,
+    "opcoes": 13,
+    "url": "https://www.brasao.com.br/avenida/produto/m/carne-moida-bovina-recortes-eurofrig-kg-125507",
+    "preco_kg": 39.99
+   },
+   "patinho": {
+    "produto": "Carne Fralda Do Alcatra Arvoredo Kg",
+    "preco": 59.99,
+    "opcoes": 21,
+    "url": "https://www.brasao.com.br/avenida/produto/m/carne-fralda-do-alcatra-arvoredo-kg-139002",
+    "preco_kg": 59.99
+   },
+   "calabresa": {
+    "produto": "Linguiça Tipo Calabresa Sadia 400g",
+    "preco": 13.99,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/linguica-tipo-calabresa-sadia-400g-136155",
+    "tamanho_g": 400
+   },
+   "bacon": {
+    "produto": "Bacon Cubos Sulita 500g",
+    "preco": 28.99,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/bacon-cubos-sulita-500g-31455",
+    "tamanho_g": 500
+   },
+   "tilapia": {
+    "produto": "Filé de Tilápia Saborfish 400g",
+    "preco": 21.99,
+    "opcoes": 7,
+    "url": "https://www.brasao.com.br/avenida/produto/m/file-tilapia-saborfish-400gr-2408",
+    "preco_kg": 54.97
+   },
+   "camarao": {
+    "produto": "Camarão Sem Cabeça Cozido 71/90 Maris 300g",
+    "preco": 35.99,
+    "opcoes": 14,
+    "url": "https://www.brasao.com.br/avenida/produto/m/camarao-sem-cabeca-cozido-7190-maris-300g-145478",
+    "tamanho_g": 300
+   },
+   "ovo": {
+    "produto": "Ovos Branco Extra Avimor C/20",
+    "preco": 14.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/ovos-branco-extra-graciana-c20-142778",
+    "tamanho_g": 1000,
+    "unidades": 20
+   },
+   "leite": {
+    "produto": "Leite Uht Piracanjuba Integral 1lt",
+    "preco": 4.99,
+    "opcoes": 13,
+    "url": "https://www.brasao.com.br/avenida/produto/m/leite-uht-piracanjuba-integral-1lt-1818",
+    "tamanho_g": 1000
+   },
+   "creme-leite": {
+    "produto": "Creme De Leite Tirol Tp 200g",
+    "preco": 2.99,
+    "opcoes": 9,
+    "url": "https://www.brasao.com.br/avenida/produto/m/creme-de-leite-tirol-tp-200g-24141",
+    "tamanho_g": 200
+   },
+   "manteiga": {
+    "produto": "Manteiga Elegê Com Sal 200g",
+    "preco": 11.99,
+    "opcoes": 31,
+    "url": "https://www.brasao.com.br/avenida/produto/m/manteiga-elege-com-sal-200g-2582",
+    "tamanho_g": 200
+   },
+   "requeijao": {
+    "produto": "Requeijão Tradicional Batavo 400g",
+    "preco": 17.99,
+    "opcoes": 13,
+    "url": "https://www.brasao.com.br/avenida/produto/m/requeijao-tradicional-batavo-400g-35026",
+    "tamanho_g": 400
+   },
+   "mucarela": {
+    "produto": "Queijo Mussarela Fatiado Santa Helena 300g",
+    "preco": 13.49,
+    "opcoes": 11,
+    "url": "https://www.brasao.com.br/avenida/produto/m/queijo-mussarela-fatiado-santa-helena-300g-142843",
+    "preco_kg": 44.97
+   },
+   "parmesao": {
+    "produto": "Queijo Ralado Ki Formaggio Fino 40g",
+    "preco": 4.99,
+    "opcoes": 14,
+    "url": "https://www.brasao.com.br/avenida/produto/m/queijo-ralado-ki-formaggio-fino-40g-34208",
+    "tamanho_g": 40
+   },
+   "queijo-coalho": {
+    "produto": "Queijo Coalho Frimesa Kg",
+    "preco": 74.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/queijo-coalho-frimesa-kg-132832",
+    "preco_kg": 74.99
+   },
+   "ricota": {
+    "produto": "Queijo Ricota Com Sal Veneza Kg",
+    "preco": 14.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/queijo-ricota-com-sal-veneza-kg-136229",
+    "preco_kg": 14.99
+   }
+  },
+  "comper": {
+   "lentilha": {
+    "produto": "Lentilha Caldão 400g",
+    "preco": 7.39,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/mercearia/graos-arrozes-e-feijoes",
+    "tamanho_g": 400
+   },
+   "macarrao": {
+    "produto": "Macarrão Casaredo Massa De Sêmola Parafuso 500g",
+    "preco": 4.49,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/mercearia/macarrao-e-sopa",
+    "tamanho_g": 500
+   },
+   "farinha-mandioca": {
+    "produto": "Farinha De Mandioca Tupã Torrada 500g",
+    "preco": 3.79,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/mercearia/farinaceos",
+    "tamanho_g": 500
+   },
+   "fermento": {
+    "produto": "Fermento Em Pó Químico Apti 100g",
+    "preco": 3.99,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/padaria-e-confeitaria/fermentos",
+    "tamanho_g": 100
+   },
+   "oleo": {
+    "produto": "Óleo De Soja Liza 900ml",
+    "preco": 7.79,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/oleos",
+    "tamanho_g": 900
+   },
+   "azeite": {
+    "produto": "Azeite De Oliva Espanhol Ondoliva Extra Virgem 500ml",
+    "preco": 29.9,
+    "opcoes": 16,
+    "url": "https://www.comper.com.br/categorias/mercearia/azeites",
+    "tamanho_g": 500
+   },
+   "acucar": {
+    "produto": "Açúcar Refinado Caravelas 1kg",
+    "preco": 4.49,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/mercearia/acucares-e-adocantes",
+    "tamanho_g": 1000
+   },
+   "pimenta-do-reino": {
+    "produto": "Pimenta Do Reino Br Spices Moída 50g",
+    "preco": 23.19,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/hortifruti/ervas-e-temperos",
+    "tamanho_g": 50
+   },
+   "paprica": {
+    "produto": "Páprica Doce Bombay Vidro 60g",
+    "preco": 27.9,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/mercearia/temperos-em-po",
+    "tamanho_g": 60
+   },
+   "cominho": {
+    "produto": "Cominho Kitano Em Pó 60g",
+    "preco": 12.99,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/mercearia/temperos-em-po",
+    "tamanho_g": 60
+   },
+   "curry": {
+    "produto": "Curry Bombay Vidro 50g",
+    "preco": 19.9,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/temperos-em-po",
+    "tamanho_g": 50
+   },
+   "acafrao": {
+    "produto": "Açafrão Da Terra Cúrcuma Kitano 50g",
+    "preco": 8.99,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/temperos-em-po",
+    "tamanho_g": 50
+   },
+   "molho-tomate": {
+    "produto": "Passata De Tomate Santa Tavola Com Manjericão Vidro 680g",
+    "preco": 13.99,
+    "opcoes": 15,
+    "url": "https://www.comper.com.br/categorias/mercearia/molhos-passatas-e-atomatados",
+    "tamanho_g": 680
+   },
+   "milho-lata": {
+    "produto": "Milho Verde Quero Lata 170g",
+    "preco": 3.99,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/graos-arrozes-e-feijoes",
+    "tamanho_g": 170
+   },
+   "atum": {
+    "produto": "Atum 88 Ralado Em Óleo 140g",
+    "preco": 8.99,
+    "opcoes": 14,
+    "url": "https://www.comper.com.br/categorias/peixes-e-frutos-do-mar/peixes",
+    "tamanho_g": 140
+   },
+   "leite-coco": {
+    "produto": "Leite De Coco Sococo Vidro 200ml",
+    "preco": 9.89,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/leites",
+    "tamanho_g": 200
+   },
+   "amendoim": {
+    "produto": "Amendoim Semalo Sem Pele 100g",
+    "preco": 6.19,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/graos-arrozes-e-feijoes",
+    "tamanho_g": 100
+   },
+   "dende": {
+    "produto": "Azeite De Dendê Flor Especial Opalma 500ml",
+    "preco": 15.99,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/mercearia/azeites",
+    "tamanho_g": 500
+   },
+   "vinagre": {
+    "produto": "Vinagre De Vinho Branco Castelo 750ml Frasco",
+    "preco": 8.99,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/mercearia/vinagres",
+    "tamanho_g": 750
+   },
+   "cogumelo": {
+    "produto": "Champignon Em Conserva Toscana Inteiro Sachê 100g",
+    "preco": 9.98,
+    "opcoes": 5,
+    "url": "https://www.comper.com.br/categorias/hortifruti/cogumelos",
+    "tamanho_g": 100
+   },
+   "cebola": {
+    "produto": "Cebola Kg",
+    "preco": 10.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/mercearia/temperos-secos",
+    "preco_kg": 10.98
+   },
+   "tomate": {
+    "produto": "Tomate Salada Kg",
+    "preco": 19.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 19.98
+   },
+   "batata": {
+    "produto": "Batata Lavada In Natura Kg",
+    "preco": 7.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 7.98
+   },
+   "batata-doce": {
+    "produto": "Batata Doce",
+    "preco": 4.48,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 4.48
+   },
+   "cenoura": {
+    "produto": "Cenoura",
+    "preco": 4.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 4.98
+   },
+   "abobrinha": {
+    "produto": "Abobrinha Italiana",
+    "preco": 4.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 4.98
+   },
+   "pepino": {
+    "produto": "Pepino Japonês",
+    "preco": 5.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/legumes-e-verduras",
+    "preco_kg": 5.98
+   },
+   "limao": {
+    "produto": "Limão Tahiti Kg",
+    "preco": 9.98,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/hortifruti/frutas",
+    "preco_kg": 9.98
+   },
+   "peito-frango": {
+    "produto": "Filézinho De Peito De Frango Sassami Aurora Congelado Pacote 1kg",
+    "preco": 20.99,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/aves",
+    "preco_kg": 20.99
+   },
+   "sobrecoxa": {
+    "produto": "Coxa E Sobrecoxa De Frango Aurora Congelada Kg",
+    "preco": 9.99,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/aves",
+    "preco_kg": 9.99
+   },
+   "carne-moida": {
+    "produto": "Carne Moída Best Beef 300g",
+    "preco": 19.79,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-bovinas",
+    "preco_kg": 65.97
+   },
+   "patinho": {
+    "produto": "Capa De Coxão Mole Bovino Friboi A Vácuo Kg",
+    "preco": 43.9,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-bovinas",
+    "preco_kg": 43.9
+   },
+   "acem": {
+    "produto": "Acém Bovino Friboi Porcionado A Vácuo Kg",
+    "preco": 46.9,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-bovinas",
+    "preco_kg": 46.9
+   },
+   "calabresa": {
+    "produto": "Linguiça Calabresa Sadia 1kg",
+    "preco": 25.75,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/linguicas-e-salsichas",
+    "tamanho_g": 1000
+   },
+   "bacon": {
+    "produto": "Bacon De Costela Suína Calemba Selecionados Pedaço 200g",
+    "preco": 29.49,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/carnes-e-aves/carnes-suinas",
+    "tamanho_g": 200
+   },
+   "tilapia": {
+    "produto": "Filé De Pescada Costa Sul Espalmado 500g",
+    "preco": 21.9,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/peixes-e-frutos-do-mar/peixes",
+    "preco_kg": 43.8
+   },
+   "camarao": {
+    "produto": "Camarão Oceani Descascado Cozido 400g",
+    "preco": 44.49,
+    "opcoes": 9,
+    "url": "https://www.comper.com.br/categorias/peixes-e-frutos-do-mar/frutos-do-mar",
+    "tamanho_g": 400
+   },
+   "ovo": {
+    "produto": "Ovos Vermelhos Mantiqueira Jumbo Cartela 10 Unidades",
+    "preco": 8.98,
+    "opcoes": 8,
+    "url": "https://www.comper.com.br/categorias/hortifruti/ovos",
+    "tamanho_g": 500,
+    "unidades": 10
+   },
+   "leite": {
+    "produto": "Leite Aurora Uht Integral 1 Litro",
+    "preco": 4.99,
+    "opcoes": 2,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/leites",
+    "tamanho_g": 1000
+   },
+   "creme-leite": {
+    "produto": "Creme De Leite Italac 200g",
+    "preco": 2.65,
+    "opcoes": 7,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/cremosos",
+    "tamanho_g": 200
+   },
+   "manteiga": {
+    "produto": "Manteiga De Primeira Qualidade Sem Sal Cruzília 200g",
+    "preco": 10.98,
+    "opcoes": 18,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/manteigas-e-margarinas",
+    "tamanho_g": 200
+   },
+   "requeijao": {
+    "produto": "Requeijão Cremoso Tirol Tradicional 180g",
+    "preco": 7.98,
+    "opcoes": 5,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/cremosos",
+    "tamanho_g": 180
+   },
+   "mucarela": {
+    "produto": "Queijo Mussarela President Fatiado 300g",
+    "preco": 13.99,
+    "opcoes": 3,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/queijos",
+    "preco_kg": 46.63
+   },
+   "parmesao": {
+    "produto": "Queijo Ralado Parmezzo 40g",
+    "preco": 4.28,
+    "opcoes": 1,
+    "url": "https://www.comper.com.br/categorias/laticinios-e-frios/queijos",
+    "tamanho_g": 40
+   }
+  }
+ }
+}

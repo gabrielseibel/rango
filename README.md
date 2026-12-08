@@ -36,6 +36,22 @@ Gancho de depuração no navegador: `window.__rango` (`state`, `dispatch`, `cat`
 
 - `src/data/ingredients.ts`: preço médio estimado (R$, dez/2026), embalagem de compra, nutrição por 100 g, alérgenos e sinônimos.
 - `src/data/recipes.ts`: receitas brasileiras com 4 porções de base. O custo e os macros são derivados dos ingredientes.
-- A rede de mercado aplica um fator sobre o preço médio (`MARKETS` em `src/engine/catalog.ts`).
+- `src/data/precos-chapeco.json`: **preços reais de Chapecó/SC**, um produto de referência por ingrediente,
+  lidos dos sites do Brasão (loja Avenida) e do Comper (Chapecó Sul). Ingredientes sem preço coletado
+  usam a estimativa e aparecem como "estimado" na lista.
+
+### Atualizar os preços de Chapecó
+
+```bash
+python scripts/coletar_brasao.py    # páginas de categoria do Brasão (respeita o robots.txt: não usa /busca)
+python scripts/montar_precos.py     # casa produtos ↔ ingredientes e gera src/data/precos-chapeco.json
+```
+
+O Comper monta as páginas no navegador e depende da loja escolhida. A coleta foi feita com Playwright
+(loja "Sul - 293" selecionada, só as páginas `/categorias/...`, que o robots.txt permite) e salva em
+`scripts/raw/comper.json`. Os arquivos brutos em `scripts/raw/` não vão para o git.
+
+Regra de escolha: entre os produtos que batem com o ingrediente e têm embalagem parecida com a do app,
+usa o 1º quartil de preço por kg, com o preço normal (sem promoção de clube).
 
 Preços e macros são **estimativas**. A fase 2 (backend com IA para links de vídeo e preços reais via NFC-e) está descrita no PLANO.md.

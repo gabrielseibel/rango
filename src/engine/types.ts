@@ -41,6 +41,8 @@ export interface Ingredient {
   aliases?: string[]
   /** Ingrediente criado na importação e que não está na base. */
   unknown?: boolean
+  /** De onde veio o preço, quando foi coletado no site de um mercado (senão é estimativa). */
+  priceSource?: { market: string; product: string; url?: string }
 }
 
 export interface RecipeItem {

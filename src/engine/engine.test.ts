@@ -157,6 +157,44 @@ describe('plano', () => {
   })
 })
 
+describe('preços reais de Chapecó', () => {
+  it('aplica o preço coletado e guarda a origem', () => {
+    const bra = makeCatalog([], [], 'brasao')
+    const arroz = bra.ingredients['arroz']
+    expect(arroz.priceSource?.market).toBe('brasao')
+    expect(arroz.priceSource?.product).toMatch(/arroz/i)
+    expect(arroz.buy.kind).toBe('pack')
+    // o catálogo sem mercado continua com a estimativa
+    expect(cat.ingredients['arroz'].priceSource).toBeUndefined()
+  })
+  it('ingrediente sem preço coletado cai na estimativa', () => {
+    const com = makeCatalog([], [], 'comper')
+    const semPreco = Object.values(com.ingredients).filter((i) => !i.priceSource)
+    expect(semPreco.length).toBeGreaterThan(0)
+    expect(semPreco[0].buy).toEqual(cat.ingredients[semPreco[0].id].buy)
+  })
+  it('preços coletados são plausíveis (R$/kg)', () => {
+    for (const m of ['brasao', 'comper']) {
+      const c = makeCatalog([], [], m)
+      for (const ing of Object.values(c.ingredients)) {
+        if (!ing.priceSource || ing.staple) continue
+        const perKg = ing.buy.kind === 'pack' ? (ing.buy.price / ing.buy.size) * 1000 : ing.buy.pricePerKg
+        expect(perKg, `${m}/${ing.id} ${ing.priceSource.product}`).toBeGreaterThan(1)
+        expect(perKg, `${m}/${ing.id} ${ing.priceSource.product}`).toBeLessThan(250)
+      }
+    }
+  })
+  it('gera plano com preços do Brasão dentro do orçamento', () => {
+    const bra = makeCatalog([], [], 'brasao')
+    const p = profile({ market: 'brasao', budget: 300 })
+    const { cost, warnings } = generatePlan(p, bra, 1, { rng: seeded(7) })
+    expect(cost).toBeLessThanOrEqual(300)
+    expect(warnings).toEqual([])
+    // custo muda conforme o mercado
+    expect(recipeStats(bra.recipes['frango-acebolado'], bra).cost).not.toBeCloseTo(recipeStats(cat.recipes['frango-acebolado'], cat).cost, 1)
+  })
+})
+
 describe('formatação', () => {
   it('mostra unidades naturais', () => {
     const I = cat.ingredients

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { findMarket } from '../engine/catalog'
 import { formatBRL } from '../engine/format'
 import { deliveryEstimate } from '../engine/planner'
 import { groupByAisle, type ListItem } from '../engine/shopping'
@@ -19,6 +20,8 @@ export function ShoppingList() {
   const boughtCount = toBuy.filter((it) => state.bought[it.ingredient.id]).length
   const left = profile.budget - total
   const savings = deliveryEstimate(state.plan, profile) - total
+  const market = findMarket(profile.market)
+  const realCount = items.filter((it) => it.ingredient.priceSource).length
 
   const share = async () => {
     const lines = groupByAisle(toBuy, state.aisleOrder).flatMap((g) => [
@@ -49,8 +52,16 @@ export function ShoppingList() {
         )}
         <button className="what" onClick={() => setOpenItem(openItem === id ? null : id)} aria-expanded={openItem === id}>
           <strong>{it.ingredient.name}</strong>
-          <span className="small muted">{it.purchase.label}{it.purchase.detail ? ` · ${it.purchase.detail}` : ''}</span>
-          {openItem === id && <span className="tiny" style={{ display: 'block', marginTop: 4 }}>Para: {it.recipes.join(', ')}</span>}
+          <span className="small muted">
+            {it.purchase.label}{it.purchase.detail ? ` · ${it.purchase.detail}` : ''}
+            {market?.real && !it.ingredient.priceSource && !it.ingredient.unknown && <span className="est"> · estimado</span>}
+          </span>
+          {openItem === id && (
+            <span className="tiny" style={{ display: 'block', marginTop: 4 }}>
+              Para: {it.recipes.join(', ')}
+              {it.ingredient.priceSource && <><br />Referência no {market?.name}: {it.ingredient.priceSource.product}</>}
+            </span>
+          )}
         </button>
         <span className="cost">{unknownPrice ? '—' : formatBRL(it.purchase.cost)}</span>
         <button className="have-btn" aria-pressed={isOwned} onClick={() => dispatch({ type: 'toggleHave', id, value: !isOwned })}>
@@ -101,7 +112,16 @@ export function ShoppingList() {
       )}
 
       {boughtCount > 0 && <button className="btn ghost block" onClick={() => dispatch({ type: 'clearBought' })}>Desmarcar itens do carrinho</button>}
-      <p className="demo-note">Quantidades arredondadas para embalagens reais. Preços estimados para {profile.market === 'outro' ? 'a média de mercado' : 'a rede escolhida'}, que podem variar na sua região.</p>
+      <p className="demo-note">
+        Quantidades arredondadas para embalagens reais.{' '}
+        {market?.real ? (
+          <>
+            {realCount} de {items.length} preços lidos do site do <a href={market.real.site} target="_blank" rel="noreferrer">{market.name}</a> ({market.real.store}, {market.real.city}) em {new Date(market.real.collectedAt + 'T12:00').toLocaleDateString('pt-BR')}; os marcados “estimado” usam a média. Promoções e preços de clube ficam de fora.
+          </>
+        ) : (
+          'Preços médios estimados, que podem variar na sua região.'
+        )}
+      </p>
       {toast.node}
     </div>
   )

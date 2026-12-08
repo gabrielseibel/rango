@@ -314,3 +314,4 @@ textarea.field { min-height: 160px; resize: vertical; line-height: 1.5; }
 @media (min-width: 560px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
 }
+.est { color: color-mix(in srgb, var(--mustard) 55%, var(--ink)); font-weight: 600; }

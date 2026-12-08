@@ -127,17 +127,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [state])
 
-  const cat = useMemo(() => makeCatalog(state.customIngredients, state.customRecipes), [state.customIngredients, state.customRecipes])
+  const market = state.profile?.market
+  const cat = useMemo(() => makeCatalog(state.customIngredients, state.customRecipes, market), [state.customIngredients, state.customRecipes, market])
   const factor = marketFactor(state.profile?.market ?? 'outro')
 
   const regenerate = useCallback(
     (profile?: Profile) => {
       const p = profile ?? state.profile
       if (!p) return
-      const r = P.generatePlan(p, cat, marketFactor(p.market))
+      const c = p.market === cat.market ? cat : makeCatalog(state.customIngredients, state.customRecipes, p.market)
+      const r = P.generatePlan(p, c, marketFactor(p.market))
       dispatch({ type: 'setPlan', plan: r.plan, warnings: r.warnings, resetList: true })
     },
-    [state.profile, cat],
+    [state.profile, cat, state.customIngredients, state.customRecipes],
   )
 
   const value = useMemo(() => ({ state, dispatch, cat, factor, regenerate }), [state, cat, factor, regenerate])

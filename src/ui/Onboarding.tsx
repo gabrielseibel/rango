@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { INGREDIENTS } from '../data/ingredients'
-import { MARKETS, makeCatalog } from '../engine/catalog'
+import { MARKETS, makeCatalog, realPriceCount } from '../engine/catalog'
 import { eligibleRecipes } from '../engine/filters'
 import { formatBRL } from '../engine/format'
 import { DAYS_SHORT, peopleEquivalent } from '../engine/planner'
@@ -37,7 +37,7 @@ export const DEFAULT_PROFILE: Profile = {
   adults: 2,
   kids: 0,
   budget: 250,
-  market: 'atacadao',
+  market: 'brasao',
   equipment: ['fogao', 'microondas', 'liquidificador'],
   meals: ['almoco', 'jantar'],
   cookDays: 5,
@@ -189,12 +189,13 @@ export function Onboarding({ initial, onDone, onCancel }: { initial?: Profile | 
             </div>
             <div className="stack tight">
               <h3>Onde você costuma comprar?</h3>
-              <p className="small muted">Usamos para estimar os preços.</p>
+              <p className="small muted">Por enquanto o Rango tem preços reais de Chapecó/SC, lidos dos sites dos mercados.</p>
             </div>
             <div className="tiles">
               {MARKETS.map((m) => (
                 <button key={m.id} className="tile" aria-pressed={p.market === m.id} onClick={() => set({ market: m.id })} style={{ minHeight: 0 }}>
                   <strong>{m.name}</strong><span className="small">{m.hint}</span>
+                  {m.real && <span className="tiny">{realPriceCount(m.id)} preços reais · {new Date(m.real.collectedAt + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>}
                 </button>
               ))}
             </div>
