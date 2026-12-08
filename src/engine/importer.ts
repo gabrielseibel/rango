@@ -96,6 +96,8 @@ export interface ParsedItem {
   name: string
   g: number
   ingredientId?: string
+  /** Linha sem quantidade: a gramatura é um palpite. */
+  guessed?: boolean
 }
 
 export interface ParsedRecipe {
@@ -182,7 +184,7 @@ export function parseRecipeText(input: string, cat: Catalog, opts: { title?: str
       if (found.size === 0) found.set(ing.id, ing)
       for (const fi of found.values()) {
         const g = fi.staple ? 5 : toGrams(1, undefined, fi)
-        items.push({ raw: line, name: fi.name, g: Math.round(g), ingredientId: fi.id })
+        items.push({ raw: line, name: fi.name, g: Math.round(g), ingredientId: fi.id, guessed: !fi.staple })
       }
       continue
     }

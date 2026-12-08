@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { recipeStats } from '../engine/catalog'
+import { COMMUNITY_API, loadCommunity, type CommunityRecipe } from '../engine/community'
 import { whyNot } from '../engine/filters'
 import { formatAmount, formatBRL } from '../engine/format'
 import * as P from '../engine/planner'
@@ -7,9 +8,13 @@ import type { Recipe, Slot } from '../engine/types'
 import { useStore } from '../state/store'
 import { EQUIPMENT, Icon, Sheet, Stepper, useToast, useWakeLock } from './common'
 
-type Filter = 'pra-mim' | 'todas' | 'importadas'
+const hostOf = (u: string) => {
+  try { return new URL(u).hostname.replace('www.', '') } catch { return 'link' }
+}
 
-export function RecipeBook({ openRecipe }: { openRecipe: (id: string) => void }) {
+type Filter = 'pra-mim' | 'todas' | 'importadas' | 'comunidade'
+
+export function RecipeBook({ openRecipe, onImport }: { openRecipe: (id: string) => void; onImport: (p: { text: string; title: string; url: string }) => void }) {
   const { state, cat, factor } = useStore()
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('pra-mim')
@@ -34,14 +39,15 @@ export function RecipeBook({ openRecipe }: { openRecipe: (id: string) => void })
       </div>
       <input className="field" type="search" placeholder="Buscar prato ou ingrediente (ex.: frango)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar receitas" />
       <div className="chips">
-        {([['pra-mim', 'Servem pra mim'], ['todas', 'Todas'], ['importadas', 'Importadas']] as [Filter, string][]).map(([id, label]) => (
+        {([['pra-mim', 'Servem pra mim'], ['todas', 'Todas'], ['importadas', 'Importadas'], ['comunidade', 'Comunidade']] as [Filter, string][]).map(([id, label]) => (
           <button key={id} className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
         ))}
       </div>
-      {list.length === 0 && (
+      {filter === 'comunidade' && <Community onImport={onImport} />}
+      {filter !== 'comunidade' && list.length === 0 && (
         <div className="empty"><span className="big">{filter === 'importadas' ? '📲' : '🔍'}</span><p className="muted">{filter === 'importadas' ? 'Você ainda não importou nenhuma receita. Use a aba Importar ou o botão Compartilhar do TikTok/Instagram.' : 'Nada encontrado.'}</p></div>
       )}
-      <div className="grid">
+      <div className="grid" hidden={filter === 'comunidade'}>
         {list.map(({ r, why, st }) => (
           <button key={r.id} className={`rcard${why ? ' off' : ''}`} onClick={() => openRecipe(r.id)}>
             <span className="emo">{r.emoji}</span>
@@ -51,6 +57,42 @@ export function RecipeBook({ openRecipe }: { openRecipe: (id: string) => void })
           </button>
         ))}
       </div>
+    </div>
+  )
+}
+
+function Community({ onImport }: { onImport: (p: { text: string; title: string; url: string }) => void }) {
+  const { cat } = useStore()
+  const [state, setState] = useState<{ status: 'loading' } | { status: 'error' } | { status: 'ok'; usable: CommunityRecipe[]; total: number }>({ status: 'loading' })
+  useEffect(() => {
+    let alive = true
+    loadCommunity(cat)
+      .then((r) => alive && setState({ status: 'ok', ...r }))
+      .catch(() => alive && setState({ status: 'error' }))
+    return () => { alive = false }
+  }, [cat])
+  return (
+    <div className="stack">
+      <div className="banner ok">🌐<span>Receitas da <a href="https://github.com/DenilsonRabelo/API-receitas" target="_blank" rel="noreferrer">API-receitas</a>, um projeto aberto da comunidade. Não são revisadas pelo Rango: confira antes de salvar.</span></div>
+      {state.status === 'loading' && <p className="muted">Carregando receitas…</p>}
+      {state.status === 'error' && <div className="banner warn">⚠️<span>Não consegui falar com a API agora ({new URL(COMMUNITY_API).hostname}). Tente de novo mais tarde.</span></div>}
+      {state.status === 'ok' && (
+        <>
+          <p className="small muted">{state.usable.length} de {state.total} receitas são salgadas e têm ingredientes que o Rango reconhece.</p>
+          <div className="stack tight">
+            {state.usable.map((c) => (
+              <div key={c.id} className="option" style={{ cursor: 'default' }}>
+                <span className="emo">🌐</span>
+                <span className="stack tight" style={{ flex: 1, minWidth: 0 }}>
+                  <strong>{c.name}</strong>
+                  <span className="small muted">{c.known} de {c.total} ingredientes reconhecidos · {c.parsed.steps.length} passos</span>
+                </span>
+                <button className="btn sm ghost" onClick={() => onImport({ text: c.text, title: c.name, url: c.url })}>Revisar</button>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -86,8 +128,14 @@ export function RecipeDetail({ id, slot, onBack }: { id: string; slot?: number; 
         <h1 style={{ fontSize: 30 }}>{r.name}</h1>
         <p className="small muted">{r.minutes} min · {equipNames.length ? equipNames.join(' + ') : 'sem fogão'}</p>
         {why && <div className="banner warn">⚠️<span>Essa receita não entra no seu plano: {why}.</span></div>}
+        {r.source && (
+          <p className="tiny">
+            Adaptada de <a href={r.source.url} target="_blank" rel="noreferrer">“{r.source.title}”</a> (Allrecipes), via {r.source.dataset} · {r.source.license}.
+            {r.source.adaptation ? ` ${r.source.adaptation}` : ''} Modo de preparo escrito pelo Rango.
+          </p>
+        )}
         {r.imported && (
-          <div className="banner ok">📲<span>Importada{r.sourceUrl ? <> de <a href={r.sourceUrl} target="_blank" rel="noreferrer">{new URL(r.sourceUrl).hostname.replace('www.', '')}</a></> : ''}. Confira as quantidades.</span></div>
+          <div className="banner ok">📲<span>Importada{r.sourceUrl ? <> de <a href={r.sourceUrl} target="_blank" rel="noreferrer">{hostOf(r.sourceUrl)}</a></> : ''}. Confira as quantidades.</span></div>
         )}
       </div>
 

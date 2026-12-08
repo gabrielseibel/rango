@@ -55,3 +55,15 @@ Regra de escolha: entre os produtos que batem com o ingrediente e têm embalagem
 usa o 1º quartil de preço por kg, com o preço normal (sem promoção de clube).
 
 Preços e macros são **estimativas**. A fase 2 (backend com IA para links de vídeo e preços reais via NFC-e) está descrita no PLANO.md.
+
+## Mais receitas (fontes analisadas)
+
+| Fonte | O que é | Usada? |
+|---|---|---|
+| [API-receitas](https://github.com/DenilsonRabelo/API-receitas) | API em PT-BR (93 receitas; parte gerada por IA, sem licença no repo) | **Sim, consultada ao vivo** na aba *Comunidade*: só entram salgadas com ≥75% dos ingredientes reconhecidos, ≥70% com quantidade e ≥2 passos (hoje 5 de 93). A rota de **gerar** receitas exige login do autor + servidor Ollama, então não é usada. |
+| [Culinary Recipes Dataset](https://zenodo.org/records/15169428) (Zenodo) | 50.510 receitas do Allrecipes, estruturadas, **ODbL 1.0** | **Sim: 43 receitas adaptadas** em `src/data/recipes-extra.ts` (banco derivado sob ODbL). Só fatos (ingredientes, proporções, aparelhos); modo de preparo reescrito em português. Seleção: `scripts/zenodo_candidatos.py`. |
+| [Better Recipes for a Better Life](https://www.kaggle.com/datasets/thedevastator/better-recipes-for-a-better-life) (Kaggle) | Receitas do Allrecipes (CSV de 1,7 MB), marcada CC0 | Não: mesmo conteúdo-fonte do Zenodo (Allrecipes) e o download exige conta Kaggle. |
+| [Recipe Ingredients Dataset](https://www.kaggle.com/datasets/kaggle/recipe-ingredients-dataset) / [whats-cooking](https://github.com/gdmarmerola/whats-cooking) | Só lista de ingredientes + culinária (competição de classificação) | Não: sem quantidades nem modo de preparo. |
+| [Recipe Box (eightportions)](https://eightportions.com/datasets/Recipes/) | 125 mil receitas raspadas de sites, sem licença | Não: sem licença para redistribuir. |
+| [Food Recipes](https://www.kaggle.com/datasets/sarthak71/food-recipes) (Kaggle) | 8 mil receitas indianas | Não: sem quantidades. |
+| [recipe-macros-scraper](https://github.com/harrisonfaulkner/recipe-macros-scraper) | Ferramenta (link → macros via USDA), sem licença | Não no PWA. Ideia útil para a fase 2: as bibliotecas que ela usa (`recipe-scrapers`, `ingredient-parser`) servem para importar por link no backend. |

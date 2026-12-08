@@ -44,6 +44,8 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+a { color: var(--tomato); text-underline-offset: 2px; }
 html, body { margin: 0; }
 body {
   background: var(--bg);

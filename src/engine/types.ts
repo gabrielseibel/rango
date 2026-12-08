@@ -68,6 +68,8 @@ export interface Recipe {
   steps: string[]
   imported?: boolean
   sourceUrl?: string
+  /** Receita adaptada de uma base aberta (crédito exigido pela licença). */
+  source?: { title: string; url: string; dataset: string; license: string; adaptation?: string }
 }
 
 export type Diet = 'onivoro' | 'vegetariano' | 'vegano'

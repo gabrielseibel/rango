@@ -99,7 +99,7 @@ export default function App() {
   if (route.recipe) {
     body = <RecipeDetail key={route.recipe} id={route.recipe} slot={route.slot} onBack={() => history.back()} />
   } else if (route.tab === 'lista') body = <ShoppingList />
-  else if (route.tab === 'receitas') body = <RecipeBook openRecipe={(id) => openRecipe(id)} />
+  else if (route.tab === 'receitas') body = <RecipeBook openRecipe={(id) => openRecipe(id)} onImport={(p) => { setShared(p); go({ tab: 'importar' }) }} />
   else if (route.tab === 'importar')
     body = (
       <ImportView

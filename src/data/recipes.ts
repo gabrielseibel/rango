@@ -1,4 +1,5 @@
 import type { Equipment, Protein, Recipe } from '../engine/types'
+import { EXTRA_RECIPES } from './recipes-extra'
 
 type E = Equipment | Equipment[]
 
@@ -31,7 +32,7 @@ const ARROZ: [string, number][] = [['arroz', 300]]
 const FEIJAO: [string, number][] = [['feijao', 250]]
 const BASE_ARROZ_FEIJAO = 'Faça o arroz refogado no alho e o feijão na pressão (ou use o que já tiver pronto da semana).'
 
-export const RECIPES: Recipe[] = [
+const BASE_RECIPES: Recipe[] = [
   // ——— Frango ———
   R('frango-acebolado', 'Frango acebolado com arroz e feijão', '🍗', 45, ['fogao'], 'frango',
     [['peito-frango', 600], ['cebola', 300], ['alho', 10], ...ARROZ, ...FEIJAO, ['oleo', 30], ['limao', 50], ['sal', 8]],
@@ -197,5 +198,7 @@ export const RECIPES: Recipe[] = [
     [['grao-de-bico-lata', 480], ['creme-leite', 200], ['molho-tomate', 200], ['cebola', 150], ['alho', 10], ...ARROZ, ['batata-palha', 120], ['oleo', 15], ['sal', 6]],
     ['Refogue cebola e alho, junte o grão-de-bico.', 'Adicione o molho e cozinhe 5 min amassando alguns grãos.', 'Desligue e misture o creme de leite.', 'Sirva com arroz e batata palha.']),
 ]
+
+export const RECIPES: Recipe[] = [...BASE_RECIPES, ...EXTRA_RECIPES]
 
 export const RECIPE_MAP: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))

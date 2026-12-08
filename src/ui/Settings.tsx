@@ -89,6 +89,19 @@ export function Settings({ onRedo }: { onRedo: () => void }) {
         <p className="tiny">Protótipo: nenhuma cobrança é feita. Na versão de loja, a assinatura passa pela App Store ou Google Play.</p>
       </section>
 
+      <section className="card stack">
+        <h3>Créditos e fontes</h3>
+        <ul className="small muted" style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <li>
+            Receitas marcadas “Adaptada de…” vêm do <a href="https://doi.org/10.5281/zenodo.15169428" target="_blank" rel="noreferrer">Culinary Recipes Dataset</a> (Barba &amp; Canals, Zenodo, 2025), sob <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>. O banco adaptado do Rango segue a mesma licença; o modo de preparo foi reescrito.
+          </li>
+          <li>
+            Receitas da aba Comunidade vêm da <a href="https://github.com/DenilsonRabelo/API-receitas" target="_blank" rel="noreferrer">API-receitas</a> de Denilson Rabelo, consultada direto do seu aparelho.
+          </li>
+          <li>Preços de Chapecó lidos das páginas públicas do Brasão Supermercados e do Comper.</li>
+        </ul>
+      </section>
+
       <section className="stack">
         <button className="btn ghost block" onClick={() => setConfirmReset(true)}>Apagar tudo e recomeçar</button>
         <p className="demo-note">Seus dados ficam só neste aparelho. Preços são médias estimadas multiplicadas pelo fator da rede; macros são aproximados.</p>

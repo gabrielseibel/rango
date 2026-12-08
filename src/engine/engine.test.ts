@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { INGREDIENTS } from '../data/ingredients'
 import { RECIPES } from '../data/recipes'
+import { EXTRA_RECIPES } from '../data/recipes-extra'
+import { analyze, isUsable } from './community'
 import { makeCatalog, recipeStats } from './catalog'
 import { eligibleRecipes, hasEquipment, whyNot } from './filters'
 import { formatAmount } from './format'
@@ -192,6 +194,32 @@ describe('preços reais de Chapecó', () => {
     expect(warnings).toEqual([])
     // custo muda conforme o mercado
     expect(recipeStats(bra.recipes['frango-acebolado'], bra).cost).not.toBeCloseTo(recipeStats(cat.recipes['frango-acebolado'], cat).cost, 1)
+  })
+})
+
+describe('receitas da comunidade (API-receitas)', () => {
+  const base = { id: 1, tipo: 'salgado', link_imagem: '' }
+  it('lê ingredientes separados por vírgula e passos numerados, sem tratar o título como ingrediente', () => {
+    const c = analyze({ ...base, receita: 'Risoto de Cogumelos', ingredientes: '200g de champignon fatiado, 2 xícaras de arroz, 1 cebola picada, 50g de manteiga, sal a gosto', modo_preparo: '1. Refogue a cebola na manteiga. 2. Junte o arroz e o champignon. 3. Vá colocando água quente até ficar cremoso.' }, cat)
+    expect(c.parsed.title).toBe('Risoto de Cogumelos')
+    expect(c.parsed.steps).toHaveLength(3)
+    expect(c.parsed.items.filter((i) => i.ingredientId === 'cogumelo')).toHaveLength(1)
+    expect(isUsable(c)).toBe(true)
+  })
+  it('descarta receitas sem quantidades (custo viraria chute) e doces', () => {
+    const semQtd = analyze({ ...base, receita: 'Tournedos', ingredientes: 'Bife de vitela, Foie Gras, Funghi, Nozes, Sal e pimenta', modo_preparo: '1. Grelhe. 2. Sirva.' }, cat)
+    expect(isUsable(semQtd)).toBe(false)
+    const doce = analyze({ ...base, tipo: 'doce', receita: 'Bolo', ingredientes: '2 xícaras de farinha, 3 ovos, 1 xícara de açúcar', modo_preparo: '1. Misture. 2. Asse.' }, cat)
+    expect(isUsable(doce)).toBe(false)
+  })
+})
+
+describe('receitas adaptadas do Zenodo', () => {
+  it('têm crédito da fonte e licença', () => {
+    for (const r of EXTRA_RECIPES) {
+      expect(r.source?.license, r.id).toBe('ODbL 1.0')
+      expect(r.source?.url, r.id).toMatch(/^https:\/\/www\.allrecipes\.com\//)
+    }
   })
 })
 
