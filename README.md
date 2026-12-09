@@ -43,6 +43,12 @@ Gancho de depuração no navegador: `window.__rango` (`state`, `dispatch`, `cat`
   empadão, lasanha de frango, carne de sol com macaxeira, arrumadinho, paçoca de carne seca, peixe com pirão…).
 - `src/data/recipes-fit.ts`: marmitas fit e meal prep (frango desfiado com batata-doce, strogonoff fit com iogurte,
   escondidinho de batata-doce, almôndegas de frango, curry com arroz de couve-flor, tapioca, crepioca…).
+- `src/data/recipes-livros.ts`: 43 receitas inspiradas em livros brasileiros: Livro de Receitas Rede Varejão,
+  Receitas da Vovó (Fasul), e-books Minha Receita da Seara (Receitas Rápidas e Fáceis; 10 Receitas na Airfryer) e
+  Livro de Receitas Airfryer Philips Walita. Dos livros vieram só a ideia do prato e os ingredientes; quantidades
+  e modo de preparo foram escritos pelo Rango, com crédito em cada receita. Doces, petiscos e pratos que repetiam
+  o catálogo ficaram de fora. Os dois livros do FlipHTML5 (só imagens, origem comercial incerta) não foram usados,
+  e o do SlideShare é o mesmo livro da Walita do archive.org.
 - `src/data/mealprep.ts`: como cada prato aguenta o preparo em lote: `marmita` (3 dias na geladeira) ou `congela`
   (até 3 meses no freezer; pode render até 5 refeições).
 - **Modo marmita** (perfil → "Faço marmitas para a semana"): cozinha 1–2 vezes, só pratos que aguentam geladeira/freezer,

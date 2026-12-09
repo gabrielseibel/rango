@@ -132,6 +132,7 @@ R = {
     'massa-lasanha': (r'massa (para |p |de )?lasanha|lasanha .*(massa|seca|pre-cozida)', r'pronta|congelad|bolonhesa|frango|queijos|presunto|sadia|seara|perdigao', 'pack', 500),
     'pao-cachorro': (r'pao (para |de )?(cachorro|hot ?dog)', r'integral|mini', 'pack', 400),
     'capeletti': (r'capeletti|cappelletti|agnolini', r'molho|sopa pronta', 'pack', 500),
+    'ervilha-seca': (r'^ervilha (seca|partida|verde seca)|^ervilha .*partida', r'lata|conserva|sache|congelad|torta|snack', 'pack', 500),
     # fit / meal prep
     'arroz-integral': (r'^arroz .*integral', r'7 cereais|negro|vermelho|cateto|parboil.*integral.*grao|risot|instant|pronto|biscoito|bolacha', 'pack', 1000),
     'goma-tapioca': (r'goma (de |para )?tapioca|tapioca (hidratada|pronta)|^tapioca', r'farinha de tapioca|biscoito|chips|sagu|flocos|granulada', 'pack', 500),

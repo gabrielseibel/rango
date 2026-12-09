@@ -36,7 +36,7 @@ const Z = (
   protein,
   items: items.map(([id, g]) => ({ id, g })),
   steps,
-  source: { ...src, dataset: DATASET, license: LICENSE },
+  source: { ...src, dataset: DATASET, license: LICENSE, kind: 'dataset' },
 })
 
 const AR = 'https://www.allrecipes.com/recipe/'

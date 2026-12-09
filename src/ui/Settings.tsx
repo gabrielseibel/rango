@@ -98,6 +98,11 @@ export function Settings({ onRedo }: { onRedo: () => void }) {
           <li>
             Receitas da aba Comunidade vêm da <a href="https://github.com/DenilsonRabelo/API-receitas" target="_blank" rel="noreferrer">API-receitas</a> de Denilson Rabelo, consultada direto do seu aparelho.
           </li>
+          <li>
+            Receitas marcadas “Inspirada em…” partem de livros de receitas brasileiros (Rede Varejão, Receitas da Vovó da Fasul,
+            e-books Minha Receita da Seara e livro da Airfryer Philips Walita). Só a ideia do prato e os ingredientes vieram dos livros;
+            quantidades e modo de preparo foram escritos pelo Rango. Os direitos dos livros são dos seus autores.
+          </li>
           <li>Preços de Chapecó lidos das páginas públicas do Brasão Supermercados e do Comper.</li>
         </ul>
       </section>

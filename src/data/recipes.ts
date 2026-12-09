@@ -2,6 +2,7 @@ import type { Equipment, Protein, Recipe } from '../engine/types'
 import { BR_RECIPES } from './recipes-br'
 import { CLASSIC_RECIPES } from './recipes-classicos'
 import { FIT_RECIPES } from './recipes-fit'
+import { BOOK_RECIPES } from './recipes-livros'
 import { PREP } from './mealprep'
 import { EXTRA_RECIPES } from './recipes-extra'
 
@@ -203,7 +204,7 @@ const BASE_RECIPES: Recipe[] = [
     ['Refogue cebola e alho, junte o grão-de-bico.', 'Adicione o molho e cozinhe 5 min amassando alguns grãos.', 'Desligue e misture o creme de leite.', 'Sirva com arroz e batata palha.']),
 ]
 
-export const RECIPES: Recipe[] = [...BASE_RECIPES, ...BR_RECIPES, ...CLASSIC_RECIPES, ...FIT_RECIPES, ...EXTRA_RECIPES].map((r) =>
+export const RECIPES: Recipe[] = [...BASE_RECIPES, ...BR_RECIPES, ...CLASSIC_RECIPES, ...FIT_RECIPES, ...BOOK_RECIPES, ...EXTRA_RECIPES].map((r) =>
   PREP[r.id] ? { ...r, prep: PREP[r.id] } : r,
 )
 

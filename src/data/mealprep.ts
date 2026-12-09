@@ -18,6 +18,10 @@ const CONGELA = [
   'fit-frango-desfiado-batata-doce', 'fit-patinho-abobora', 'fit-escondidinho-batata-doce', 'fit-almondegas-frango',
   'fit-hamburguer-frango', 'fit-panqueca-aveia-frango', 'fit-patinho-panela-legumes', 'fit-sopa-lentilha-frango',
   'fit-feijao-preto-carne-couve',
+  // livros
+  'lv-charuto-repolho', 'lv-escondidinho-abobora', 'lv-gratinado-abobora-frango', 'lv-nhoque-aipim', 'lv-lasanha-cenoura',
+  'lv-lasanha-abobrinha', 'lv-carne-moida-legumes', 'lv-torta-repolho', 'lv-torta-abobora', 'lv-torta-milho-queijo',
+  'lv-torta-sardinha', 'lv-brodo', 'lv-polenta-recheada', 'lv-caldo-ervilha', 'lv-polpetone', 'lv-almondegas-airfryer',
   // adaptadas
   'z-chili-carne', 'z-keema', 'z-torta-carne-pure', 'z-bolo-de-carne', 'z-lasanha-berinjela-carne', 'z-bobo-frango',
   'z-sopa-feijao-preto', 'z-moussaka-vegetariana', 'z-almondegas-cogumelo', 'z-feijao-preto-bacon', 'z-canelone-ricota',
@@ -41,6 +45,11 @@ const MARMITA = [
   'fit-tilapia-legumes-integral', 'fit-frango-assadeira', 'fit-strogonoff-fit', 'fit-omelete-forno-espinafre',
   'fit-patinho-brocolis', 'fit-frango-curry-couve-flor', 'fit-iscas-mandioquinha', 'fit-bowl-grao-bico', 'fit-sobrecoxa-vagem',
   'fit-frango-legumes-vapor', 'fit-peixe-pure-abobora',
+  // livros
+  'lv-aipim-calabresa', 'lv-arroz-carbonara', 'lv-arroz-forno-presunto', 'lv-bobo-camarao', 'lv-carne-panela-limao',
+  'lv-chuchu-gratinado', 'lv-couve-flor-gratinada', 'lv-frango-role', 'lv-gratinado-legumes', 'lv-batata-repolho-gratinado',
+  'lv-sufle-legumes', 'lv-tutu-feijao', 'lv-peixe-acebolado', 'lv-arroz-presunto-ervilha', 'lv-macarrao-caseiro',
+  'lv-file-frango-forno', 'lv-arroz-calabresa', 'lv-batata-gratinada-calabresa', 'lv-frango-airfryer-milho', 'lv-quibe-abobora',
   // adaptadas
   'z-frango-balsamico', 'z-frango-leite-coco', 'z-calabresa-batata', 'z-panelada-low-carb', 'z-frango-paprica-cogumelos',
   'z-sobrecoxa-cremosa', 'z-frango-mostarda', 'z-gratinado-abobrinha', 'z-pimentao-recheado-veg', 'z-carne-ervilha-shoyu',

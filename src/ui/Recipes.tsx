@@ -154,8 +154,12 @@ export function RecipeDetail({ id, slot, onBack }: { id: string; slot?: number; 
         )}
         {r.source && (
           <p className="tiny">
-            Adaptada de <a href={r.source.url} target="_blank" rel="noreferrer">“{r.source.title}”</a> (Allrecipes), via {r.source.dataset} · {r.source.license}.
-            {r.source.adaptation ? ` ${r.source.adaptation}` : ''} Modo de preparo escrito pelo Rango.
+            {r.source.kind === 'livro' ? (
+              <>Inspirada em “{r.source.title}”, do <a href={r.source.url} target="_blank" rel="noreferrer">{r.source.dataset}</a>.</>
+            ) : (
+              <>Adaptada de <a href={r.source.url} target="_blank" rel="noreferrer">“{r.source.title}”</a> (Allrecipes), via {r.source.dataset} · {r.source.license}.</>
+            )}
+            {r.source.adaptation ? ` ${r.source.adaptation}` : ''} {r.source.kind === 'livro' ? 'Quantidades revisadas e modo de preparo escritos pelo Rango.' : 'Modo de preparo escrito pelo Rango.'}
           </p>
         )}
         {r.imported && (

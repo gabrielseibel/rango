@@ -74,6 +74,7 @@ export const INGREDIENTS: Ingredient[] = [
   I('mostarda', 'Mostarda', 'mercearia', [66, 4, 5, 3.5], pack(200, 'frasco 200 g', 6), { aliases: ['mostarda dijon'] }),
   I('ketchup', 'Ketchup', 'mercearia', [110, 1.2, 26, 0.1], pack(380, 'frasco 380 g', 9)),
   I('cogumelo', 'Champignon', 'mercearia', [25, 2, 3, 0.4], pack(100, 'vidro 100 g drenado', 9), { aliases: ['champignon', 'cogumelos', 'cogumelo paris'] }),
+  I('ervilha-seca', 'Ervilha seca partida', 'mercearia', [341, 22, 60, 1.2], pack(500, 'pacote 500 g', 6.5), { cupG: 200, aliases: ['ervilha seca', 'ervilha partida'] }),
   I('arroz-integral', 'Arroz integral', 'mercearia', [360, 7.3, 77.5, 1.9], pack(1000, 'pacote 1 kg', 8), { cupG: 190, aliases: ['arroz integral'] }),
   I('goma-tapioca', 'Goma de tapioca', 'mercearia', [240, 0, 60, 0], pack(500, 'pacote 500 g', 8), { cupG: 130, aliases: ['tapioca', 'goma de tapioca', 'goma hidratada', 'polvilho hidratado'] }),
   I('fuba', 'Fubá', 'mercearia', [353, 7.2, 79, 1.9], pack(1000, 'pacote 1 kg', 6), { cupG: 120, aliases: ['fuba', 'farinha de milho fina', 'polenta', 'fuba mimoso'] }),

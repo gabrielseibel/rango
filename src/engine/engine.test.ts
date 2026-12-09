@@ -4,6 +4,7 @@ import { RECIPES } from '../data/recipes'
 import { BR_RECIPES } from '../data/recipes-br'
 import { EXTRA_RECIPES } from '../data/recipes-extra'
 import { FIT_RECIPES } from '../data/recipes-fit'
+import { BOOK_RECIPES } from '../data/recipes-livros'
 import { PREP } from '../data/mealprep'
 import { analyze, isUsable } from './community'
 import { makeCatalog, recipeStats } from './catalog'
@@ -223,7 +224,7 @@ describe('clássicos brasileiros', () => {
     let br = 0, total = 0
     for (let seed = 1; seed <= 20; seed++) {
       const { plan } = generatePlan(profile({ budget: 400 }), cat, 1, { rng: seeded(seed) })
-      for (const s of plan.slots) if (s.kind === 'cook') { total++; if (!cat.recipes[s.recipeId].source) br++ }
+      for (const s of plan.slots) if (s.kind === 'cook') { total++; if (cat.recipes[s.recipeId].source?.kind !== 'dataset') br++ }
     }
     expect(br / total).toBeGreaterThan(0.6)
   })
@@ -258,6 +259,17 @@ describe('marmitas e preparo em lote', () => {
     const naoCongela = Object.values(cat.recipes).find((r) => r.prep === 'marmita')!
     const swapped = placeAt(plan, i, naoCongela.id, maxCoversFor(naoCongela))
     expect(swapped.slots[i]).toMatchObject({ kind: 'cook', covers: 3 })
+  })
+})
+
+describe('receitas inspiradas em livros', () => {
+  it('toda receita de livro credita a fonte e não perde prioridade no cardápio', () => {
+    expect(BOOK_RECIPES.length).toBeGreaterThanOrEqual(40)
+    for (const r of BOOK_RECIPES) {
+      expect(r.source?.kind, r.id).toBe('livro')
+      expect(r.source?.url, r.id).toMatch(/^https:\/\//)
+      expect(r.source?.dataset, r.id).toBeTruthy()
+    }
   })
 })
 

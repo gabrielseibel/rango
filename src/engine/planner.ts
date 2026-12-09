@@ -179,7 +179,7 @@ export function generatePlan(
   // No modo marmita, pratos que aguentam geladeira/freezer dominam; com sobras, ganham um empurrão.
   const prepBoost = (r: Recipe) =>
     mealPrep ? (r.prep === 'congela' ? 3 : r.prep === 'marmita' ? 2 : 0.15) : leftovers && r.prep ? 1.3 : 1
-  const weight = (r: Recipe) => (1 + 1.5 * goalScore(r, profile, cat)) * (r.source ? 0.45 : 1) * prepBoost(r)
+  const weight = (r: Recipe) => (1 + 1.5 * goalScore(r, profile, cat)) * (r.source?.kind === 'dataset' ? 0.45 : 1) * prepBoost(r)
   // Preparo que cobre mais de 3 refeições precisa ir ao freezer.
   const fits = (r: Recipe, covers: number) => maxCoversFor(r) >= covers
   const chosen: Recipe[] = []

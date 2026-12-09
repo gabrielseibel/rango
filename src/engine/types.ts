@@ -71,7 +71,16 @@ export interface Recipe {
   /** Preparo em lote: 'marmita' (3 dias na geladeira) ou 'congela' (rende até 5 refeições). */
   prep?: 'marmita' | 'congela'
   /** Receita adaptada de uma base aberta (crédito exigido pela licença). */
-  source?: { title: string; url: string; dataset: string; license: string; adaptation?: string }
+  source?: {
+    title: string
+    url: string
+    /** Base de dados ou livro de onde veio a ideia. */
+    dataset: string
+    license?: string
+    adaptation?: string
+    /** 'dataset' = base estrangeira adaptada; 'livro' = livro de receitas brasileiro (inspiração). */
+    kind?: 'dataset' | 'livro'
+  }
 }
 
 export type Diet = 'onivoro' | 'vegetariano' | 'vegano'
