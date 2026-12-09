@@ -132,6 +132,18 @@ R = {
     'massa-lasanha': (r'massa (para |p |de )?lasanha|lasanha .*(massa|seca|pre-cozida)', r'pronta|congelad|bolonhesa|frango|queijos|presunto|sadia|seara|perdigao', 'pack', 500),
     'pao-cachorro': (r'pao (para |de )?(cachorro|hot ?dog)', r'integral|mini', 'pack', 400),
     'capeletti': (r'capeletti|cappelletti|agnolini', r'molho|sopa pronta', 'pack', 500),
+    # fit / meal prep
+    'arroz-integral': (r'^arroz .*integral', r'7 cereais|negro|vermelho|cateto|parboil.*integral.*grao|risot|instant|pronto|biscoito|bolacha', 'pack', 1000),
+    'goma-tapioca': (r'goma (de |para )?tapioca|tapioca (hidratada|pronta)|^tapioca', r'farinha de tapioca|biscoito|chips|sagu|flocos|granulada', 'pack', 500),
+    'couve-flor': (r'^couve[- ]flor', r'congelad|organic|conserva', 'un', 600),
+    'vagem': (r'^vagem', r'conserva|congelad', 'kg', None),
+    'beterraba': (r'^beterraba( kg|$)', r'conserva|organic|ralada|cozida|chips', 'kg', None),
+    'espinafre': (r'^espinafre', r'congelad|organic|massa|creme', 'un', 300),
+    'mandioquinha': (r'mandioquinha|batata (baroa|salsa)', r'chips|palha|organic|congelad', 'kg', None),
+    'iogurte': (r'^iogurte .*natural|^iogurte natural', r'grego|desnatado|zero|morango|mel|coco|sabor|bebida|light|c/ ?6|polpa', 'pack', 170),
+    'queijo-minas': (r'queijo minas (frescal|padrao)|^queijo minas|queijo frescal', r'light|zero|sem lactose|curado|meia cura', 'pack', 500),
+    'costelinha': (r'costelinha (suina|de porco)|costela suina', r'defumad|temperad|barbecue|bbq|pronta', 'kg', None),
+    'pao-forma': (r'^pao de forma|^pao (para )?sanduiche', r'sem gluten|zero|sem casca|mini|integral 18|graos', 'pack', 500),
 }
 
 SIZE = re.compile(r'(\d+(?:[.,]\d+)?)\s*(kg|kilo|quilo|g|gr|grs|gramas|l|lt|lts|litros?|ml)\b')

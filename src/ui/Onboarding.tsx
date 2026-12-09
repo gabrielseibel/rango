@@ -42,6 +42,7 @@ export const DEFAULT_PROFILE: Profile = {
   meals: ['almoco', 'jantar'],
   cookDays: 5,
   leftovers: true,
+  mealPrep: false,
   planDay: 5,
 }
 
@@ -240,6 +241,13 @@ export function Onboarding({ initial, onDone, onCancel }: { initial?: Profile | 
                 hint={p.meals.length === 2 ? 'A janta vira a marmita do dia seguinte. Fazemos porção extra.' : 'Fazemos porção extra para render outras refeições.'}
                 checked={p.leftovers}
                 onChange={(v) => set({ leftovers: v })}
+              />
+              <div className="sep" />
+              <Switch
+                label="Faço marmitas para a semana"
+                hint="Cozinho 1 ou 2 vezes e congelo porções. Priorizamos pratos que aguentam geladeira e freezer, rendendo até 5 refeições cada."
+                checked={!!p.mealPrep}
+                onChange={(v) => set(v ? { mealPrep: true, leftovers: true, cookDays: Math.min(p.cookDays, 2) } : { mealPrep: false })}
               />
             </div>
             <div className="stack tight">

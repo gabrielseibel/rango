@@ -68,6 +68,8 @@ export interface Recipe {
   steps: string[]
   imported?: boolean
   sourceUrl?: string
+  /** Preparo em lote: 'marmita' (3 dias na geladeira) ou 'congela' (rende até 5 refeições). */
+  prep?: 'marmita' | 'congela'
   /** Receita adaptada de uma base aberta (crédito exigido pela licença). */
   source?: { title: string; url: string; dataset: string; license: string; adaptation?: string }
 }
@@ -90,6 +92,8 @@ export interface Profile {
   meals: MealKind[]
   cookDays: number
   leftovers: boolean
+  /** Faz marmitas da semana: cozinha pouco e congela porções. */
+  mealPrep?: boolean
   /** 0 = domingo … 6 = sábado. */
   planDay: number
 }

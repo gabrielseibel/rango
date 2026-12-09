@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { recipeStats } from '../engine/catalog'
 import { COMMUNITY_API, loadCommunity, type CommunityRecipe } from '../engine/community'
-import { whyNot } from '../engine/filters'
+import { isFit, whyNot } from '../engine/filters'
 import { formatAmount, formatBRL } from '../engine/format'
 import * as P from '../engine/planner'
 import type { Recipe, Slot } from '../engine/types'
@@ -12,7 +12,7 @@ const hostOf = (u: string) => {
   try { return new URL(u).hostname.replace('www.', '') } catch { return 'link' }
 }
 
-type Filter = 'pra-mim' | 'todas' | 'importadas' | 'comunidade'
+type Filter = 'pra-mim' | 'fit' | 'marmita' | 'rapidas' | 'economicas' | 'todas' | 'importadas' | 'comunidade'
 
 export function RecipeBook({ openRecipe, onImport }: { openRecipe: (id: string) => void; onImport: (p: { text: string; title: string; url: string }) => void }) {
   const { state, cat, factor } = useStore()
@@ -24,9 +24,22 @@ export function RecipeBook({ openRecipe, onImport }: { openRecipe: (id: string) 
     const term = q.trim().toLowerCase()
     return Object.values(cat.recipes)
       .map((r) => ({ r, why: whyNot(r, profile, cat), st: recipeStats(r, cat, factor) }))
-      .filter(({ r, why }) => (filter === 'pra-mim' ? !why : filter === 'importadas' ? r.imported : true))
+      .filter(({ r, why, st }) => {
+        switch (filter) {
+          case 'pra-mim': return !why
+          case 'fit': return !why && isFit(st)
+          case 'marmita': return !why && !!r.prep
+          case 'rapidas': return !why && r.minutes <= 30
+          case 'economicas': return !why && st.cost <= 7
+          case 'importadas': return !!r.imported
+          default: return true
+        }
+      })
       .filter(({ r }) => !term || r.name.toLowerCase().includes(term) || r.items.some((it) => cat.ingredients[it.id]?.name.toLowerCase().includes(term)))
-      .sort((a, b) => Number(!!b.r.imported) - Number(!!a.r.imported) || Number(!!a.why) - Number(!!b.why) || a.r.name.localeCompare(b.r.name, 'pt-BR'))
+      .sort((a, b) =>
+        filter === 'fit'
+          ? b.st.protein / b.st.kcal - a.st.protein / a.st.kcal
+          : Number(!!b.r.imported) - Number(!!a.r.imported) || Number(!!a.why) - Number(!!b.why) || a.r.name.localeCompare(b.r.name, 'pt-BR'))
   }, [q, filter, profile, cat, factor])
 
   return (
@@ -38,8 +51,8 @@ export function RecipeBook({ openRecipe, onImport }: { openRecipe: (id: string) 
         </div>
       </div>
       <input className="field" type="search" placeholder="Buscar prato ou ingrediente (ex.: frango)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar receitas" />
-      <div className="chips">
-        {([['pra-mim', 'Servem pra mim'], ['todas', 'Todas'], ['importadas', 'Importadas'], ['comunidade', 'Comunidade']] as [Filter, string][]).map(([id, label]) => (
+      <div className="chips scroll">
+        {([['pra-mim', 'Servem pra mim'], ['fit', '💪 Fit'], ['marmita', '🍱 Marmita'], ['rapidas', '⚡ Até 30 min'], ['economicas', '💰 Até R$ 7'], ['todas', 'Todas'], ['importadas', 'Importadas'], ['comunidade', 'Comunidade']] as [Filter, string][]).map(([id, label]) => (
           <button key={id} className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
         ))}
       </div>
@@ -52,7 +65,7 @@ export function RecipeBook({ openRecipe, onImport }: { openRecipe: (id: string) 
           <button key={r.id} className={`rcard${why ? ' off' : ''}`} onClick={() => openRecipe(r.id)}>
             <span className="emo">{r.emoji}</span>
             <strong>{r.name}</strong>
-            <span className="tiny">{formatBRL(st.cost)}/porção · {Math.round(st.kcal)} kcal · {r.minutes} min</span>
+            <span className="tiny">{formatBRL(st.cost)}/porção · {Math.round(st.kcal)} kcal · {r.minutes} min{r.prep === 'congela' ? ' · 🧊' : r.prep ? ' · 🍱' : ''}</span>
             {why && <span className="why">Não serve: {why}</span>}
           </button>
         ))}
@@ -128,6 +141,17 @@ export function RecipeDetail({ id, slot, onBack }: { id: string; slot?: number; 
         <h1 style={{ fontSize: 30 }}>{r.name}</h1>
         <p className="small muted">{r.minutes} min · {equipNames.length ? equipNames.join(' + ') : 'sem fogão'}</p>
         {why && <div className="banner warn">⚠️<span>Essa receita não entra no seu plano: {why}.</span></div>}
+        {r.prep && (
+          <div className="banner ok">
+            {r.prep === 'congela' ? '🧊' : '🍱'}
+            <span>
+              {r.prep === 'congela'
+                ? 'Congela bem: dura 3 dias na geladeira e até 3 meses no freezer. Ótima para cozinhar em dobro.'
+                : 'Boa para marmita: dura 3 dias na geladeira e reaquece bem.'}
+              {covers > 1 && <> Separe em {covers} {covers > 1 ? 'potes' : 'pote'}{covers > 3 ? ` e congele ${covers - 3}` : ''}.</>}
+            </span>
+          </div>
+        )}
         {r.source && (
           <p className="tiny">
             Adaptada de <a href={r.source.url} target="_blank" rel="noreferrer">“{r.source.title}”</a> (Allrecipes), via {r.source.dataset} · {r.source.license}.
@@ -208,7 +232,7 @@ export function RecipeDetail({ id, slot, onBack }: { id: string; slot?: number; 
         <SlotPicker
           onClose={() => setPlacing(false)}
           onPick={(i) => {
-            dispatch({ type: 'setPlan', plan: P.placeAt(plan, i, r.id) })
+            dispatch({ type: 'setPlan', plan: P.placeAt(plan, i, r.id, P.maxCoversFor(r)) })
             setPlacing(false)
             const info = P.slotInfo(plan, i)
             toast.show(`Adicionado: ${P.DAYS_SHORT[info.date.getDay()]}, ${P.MEAL_NAME[info.meal].toLowerCase()}`)

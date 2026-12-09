@@ -1,11 +1,11 @@
 import { recipeStats, type Catalog } from './catalog'
 import { eligibleRecipes, goalScore } from './filters'
 import { formatBRL } from './format'
-import { MAX_COVERS, peopleEquivalent } from './portions'
+import { MAX_COVERS, MAX_COVERS_FREEZER, maxCoversFor, peopleEquivalent } from './portions'
 import { buildList, defaultHave, listTotal } from './shopping'
 import type { MealKind, Plan, Profile, Recipe, Slot } from './types'
 
-export { MAX_COVERS, peopleEquivalent, scaleFor } from './portions'
+export { MAX_COVERS, MAX_COVERS_FREEZER, maxCoversFor, peopleEquivalent, scaleFor } from './portions'
 
 export const MEAL_ORDER: MealKind[] = ['almoco', 'jantar']
 export const MEAL_NAME: Record<MealKind, string> = { almoco: 'Almoço', jantar: 'Jantar' }
@@ -36,9 +36,9 @@ export function slotInfo(plan: Plan, i: number) {
 }
 
 /** Posições de cozinha na semana: quem cozinha e quantas refeições cada preparo cobre. */
-export function layoutChunks(totalSlots: number, sessions: number, leftovers: boolean) {
+export function layoutChunks(totalSlots: number, sessions: number, leftovers: boolean, maxCovers = MAX_COVERS) {
   const K = Math.max(1, Math.min(totalSlots, sessions))
-  const covered = leftovers ? Math.min(totalSlots, K * MAX_COVERS) : K
+  const covered = leftovers ? Math.min(totalSlots, K * maxCovers) : K
   const free = totalSlots - covered
   const chunks: { start: number; covers: number }[] = []
   let pos = 0
@@ -57,7 +57,7 @@ export function normalize(slots: Slot[]): Slot[] {
   while (i < out.length) {
     const s = out[i]
     if (s.kind === 'cook') {
-      const n = Math.max(1, Math.min(s.covers, MAX_COVERS, out.length - i))
+      const n = Math.max(1, Math.min(s.covers, MAX_COVERS_FREEZER, out.length - i))
       out[i] = { ...s, covers: n }
       for (let k = 1; k < n; k++) out[i + k] = { kind: 'leftover', of: i }
       i += n
@@ -98,10 +98,10 @@ export function setRecipe(plan: Plan, i: number, recipeId: string): Plan {
 }
 
 /** Coloca uma receita exatamente no slot `i` (encurtando o preparo anterior se ali era sobra). */
-export function placeAt(plan: Plan, i: number, recipeId: string): Plan {
+export function placeAt(plan: Plan, i: number, recipeId: string, maxCovers = MAX_COVERS_FREEZER): Plan {
   const slots = [...plan.slots]
   const s = slots[i]
-  if (s.kind === 'cook') slots[i] = { ...s, recipeId }
+  if (s.kind === 'cook') slots[i] = { ...s, recipeId, covers: Math.min(s.covers, maxCovers) }
   else {
     if (s.kind === 'leftover') {
       const o = slots[s.of] as Extract<Slot, { kind: 'cook' }>
@@ -160,8 +160,11 @@ export function generatePlan(
   if (meals.length === 0) meals.push('jantar')
   const S = 7 * meals.length
   // Com sobras, cada dia de cozinha é um preparo (a janta vira a marmita); sem sobras, cozinha-se cada refeição.
-  const sessions = profile.leftovers ? profile.cookDays : profile.cookDays * meals.length
-  const chunks = layoutChunks(S, sessions, profile.leftovers)
+  const mealPrep = !!profile.mealPrep
+  const leftovers = profile.leftovers || mealPrep
+  const sessions = leftovers ? profile.cookDays : profile.cookDays * meals.length
+  // Modo marmita: um preparo pode render até 5 refeições (o excedente vai para o freezer).
+  const chunks = layoutChunks(S, sessions, leftovers, mealPrep ? MAX_COVERS_FREEZER : MAX_COVERS)
   const pool = eligibleRecipes(profile, cat)
   const warnings: string[] = []
   const base: Plan = { createdAt: new Date().toISOString(), weekStart: opts.weekStart ?? todayISO(), meals, slots: Array.from({ length: S }, () => ({ kind: 'free' }) as Slot) }
@@ -173,12 +176,19 @@ export function generatePlan(
   if (pool.length < chunks.length) warnings.push(`Só ${pool.length} receitas atendem ao seu perfil, então alguns pratos se repetem.`)
 
   // Comida brasileira do dia a dia primeiro; adaptações de bases estrangeiras entram com peso menor.
-  const weight = (r: Recipe) => (1 + 1.5 * goalScore(r, profile, cat)) * (r.source ? 0.45 : 1)
+  // No modo marmita, pratos que aguentam geladeira/freezer dominam; com sobras, ganham um empurrão.
+  const prepBoost = (r: Recipe) =>
+    mealPrep ? (r.prep === 'congela' ? 3 : r.prep === 'marmita' ? 2 : 0.15) : leftovers && r.prep ? 1.3 : 1
+  const weight = (r: Recipe) => (1 + 1.5 * goalScore(r, profile, cat)) * (r.source ? 0.45 : 1) * prepBoost(r)
+  // Preparo que cobre mais de 3 refeições precisa ir ao freezer.
+  const fits = (r: Recipe, covers: number) => maxCoversFor(r) >= covers
   const chosen: Recipe[] = []
   for (let c = 0; c < chunks.length; c++) {
     const used = new Set(chosen.map((r) => r.id))
-    let options = pool.filter((r) => !used.has(r.id))
-    if (options.length === 0) options = pool
+    const ok = pool.filter((r) => fits(r, chunks[c].covers))
+    const base2 = ok.length ? ok : pool
+    let options = base2.filter((r) => !used.has(r.id))
+    if (options.length === 0) options = base2
     const prev = chosen[c - 1]
     const varied = options.filter((r) => !prev || r.protein !== prev.protein)
     chosen.push(pickWeighted(varied.length ? varied : options, weight, rng)!)
@@ -186,7 +196,7 @@ export function generatePlan(
 
   const build = (rs: Recipe[]): Plan => {
     const slots: Slot[] = base.slots.map(() => ({ kind: 'free' }))
-    chunks.forEach((ch, idx) => (slots[ch.start] = { kind: 'cook', recipeId: rs[idx].id, covers: ch.covers }))
+    chunks.forEach((ch, idx) => (slots[ch.start] = { kind: 'cook', recipeId: rs[idx].id, covers: Math.min(ch.covers, maxCoversFor(rs[idx])) }))
     return withSlots(base, slots)
   }
 
@@ -204,8 +214,10 @@ export function generatePlan(
     const cur = chosen[target]
     const curCost = recipeStats(cur, cat, factor).cost
     const used = new Set(chosen.map((r) => r.id))
-    let cheaper = pool.filter((r) => !used.has(r.id) && recipeStats(r, cat, factor).cost < curCost)
-    if (cheaper.length === 0) cheaper = pool.filter((r) => r.id !== cur.id && recipeStats(r, cat, factor).cost < curCost)
+    const need = chunks[target].covers
+    const allowed = pool.filter((r) => fits(r, need)).length ? pool.filter((r) => fits(r, need)) : pool
+    let cheaper = allowed.filter((r) => !used.has(r.id) && recipeStats(r, cat, factor).cost < curCost)
+    if (cheaper.length === 0) cheaper = allowed.filter((r) => r.id !== cur.id && recipeStats(r, cat, factor).cost < curCost)
     if (cheaper.length === 0) { fails++; continue }
     const cand = pickWeighted(cheaper, (r) => weight(r) / recipeStats(r, cat, factor).cost, rng)!
     const next = [...chosen]

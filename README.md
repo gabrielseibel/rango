@@ -39,7 +39,16 @@ Gancho de depuração no navegador: `window.__rango` (`state`, `dispatch`, `cat`
   (arroz, feijão e ovo; bife a cavalo; fígado acebolado; bisteca com farofa), comida de panela (picadinho, frango ensopado,
   vaca atolada, carreteiro, tropeiro, virado à paulista), massas e forno (lasanha à bolonhesa, nhoque, cachorro-quente de molho),
   sopas e pratos do Sul (frango com polenta, sopa de capeletti). O custo e os macros são derivados dos ingredientes.
+- `src/data/recipes-classicos.ts`: mais clássicos (bife rolê, rocambole, carne louca, costelinha com mandioca, fricassê,
+  empadão, lasanha de frango, carne de sol com macaxeira, arrumadinho, paçoca de carne seca, peixe com pirão…).
+- `src/data/recipes-fit.ts`: marmitas fit e meal prep (frango desfiado com batata-doce, strogonoff fit com iogurte,
+  escondidinho de batata-doce, almôndegas de frango, curry com arroz de couve-flor, tapioca, crepioca…).
+- `src/data/mealprep.ts`: como cada prato aguenta o preparo em lote: `marmita` (3 dias na geladeira) ou `congela`
+  (até 3 meses no freezer; pode render até 5 refeições).
+- **Modo marmita** (perfil → "Faço marmitas para a semana"): cozinha 1–2 vezes, só pratos que aguentam geladeira/freezer,
+  e preparos de até 5 refeições quando o prato congela. O app mostra quantas porções vão para o freezer.
 - O gerador de cardápio dá preferência às receitas brasileiras; as adaptações de bases estrangeiras entram com peso menor.
+- Filtros na aba Receitas: Fit (≥30 g de proteína, ≤650 kcal, ≥27% das calorias da proteína), Marmita, Até 30 min, Até R$ 7.
 - `src/data/precos-chapeco.json`: **preços reais de Chapecó/SC**, um produto de referência por ingrediente,
   lidos dos sites do Brasão (loja Avenida) e do Comper (Chapecó Sul). Ingredientes sem preço coletado
   usam a estimativa e aparecem como "estimado" na lista.

@@ -4,6 +4,10 @@ import type { Equipment, Profile, Recipe } from './types'
 export const LOW_CARB_MAX = 30
 export const HIGH_PROTEIN_MIN = 30
 
+/** "Fit": proteína alta, calorias controladas e ao menos 27% das calorias vindas da proteína. */
+export const isFit = (st: { protein: number; kcal: number }) =>
+  st.protein >= HIGH_PROTEIN_MIN && st.kcal <= 650 && (st.protein * 4) / Math.max(st.kcal, 1) >= 0.27
+
 export function hasEquipment(recipe: Recipe, owned: Equipment[]): boolean {
   return recipe.equip.every((req) => (Array.isArray(req) ? req.some((e) => owned.includes(e)) : owned.includes(req)))
 }

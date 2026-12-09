@@ -667,6 +667,76 @@
     "opcoes": 8,
     "url": "https://www.brasao.com.br/avenida/produto/m/capeletti-quatro-queijos-mezzani-400g-136836",
     "tamanho_g": 400
+   },
+   "arroz-integral": {
+    "produto": "Arroz Integral Urbano 1kg",
+    "preco": 5.59,
+    "opcoes": 8,
+    "url": "https://www.brasao.com.br/avenida/produto/m/arroz-integral-urbano-1kg-5983",
+    "tamanho_g": 1000
+   },
+   "goma-tapioca": {
+    "produto": "Tapioca Amafil 500g",
+    "preco": 6.99,
+    "opcoes": 5,
+    "url": "https://www.brasao.com.br/avenida/produto/m/tapioca-amafil-500g-38935",
+    "tamanho_g": 500
+   },
+   "couve-flor": {
+    "produto": "Couve Flor Juriatti Bandeja Und",
+    "preco": 8.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/couve-flor-juriatti-bandeja-und-33065",
+    "tamanho_g": 600
+   },
+   "beterraba": {
+    "produto": "Beterraba Kg",
+    "preco": 8.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/beterraba-kg-125602",
+    "preco_kg": 8.99
+   },
+   "espinafre": {
+    "produto": "Espinafre Maço Perusso Und",
+    "preco": 6.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/espinafre-maco-perusso-und-145105",
+    "tamanho_g": 300
+   },
+   "mandioquinha": {
+    "produto": "Batata Salsa Kg",
+    "preco": 9.99,
+    "opcoes": 1,
+    "url": "https://www.brasao.com.br/avenida/produto/m/batata-salsa-kg-129504",
+    "preco_kg": 9.99
+   },
+   "iogurte": {
+    "produto": "Iogurte Natural Integral Tirol 170g",
+    "preco": 3.69,
+    "opcoes": 11,
+    "url": "https://www.brasao.com.br/avenida/produto/m/iogurte-natural-integral-tirol-170g-28857",
+    "tamanho_g": 170
+   },
+   "queijo-minas": {
+    "produto": "Queijo Minas Padrão Fatiado 300g",
+    "preco": 23.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/queijo-minas-padrao-fatiado-300g-143620",
+    "tamanho_g": 300
+   },
+   "costelinha": {
+    "produto": "Costela Suina Sem Pele Resfriada Seara Kg",
+    "preco": 22.99,
+    "opcoes": 3,
+    "url": "https://www.brasao.com.br/avenida/produto/m/costela-suina-sem-pele-resfriada-seara-kg-125573",
+    "preco_kg": 22.99
+   },
+   "pao-forma": {
+    "produto": "Pão De Forma Panco Junior 350g",
+    "preco": 6.99,
+    "opcoes": 2,
+    "url": "https://www.brasao.com.br/avenida/produto/m/pao-de-forma-panco-junior-350g-34677",
+    "tamanho_g": 350
    }
   },
   "comper": {
@@ -1034,6 +1104,13 @@
     "opcoes": 1,
     "url": "https://www.comper.com.br/categorias/padaria-e-confeitaria/paes",
     "tamanho_g": 200
+   },
+   "pao-forma": {
+    "produto": "Pão De Forma Visconti Tradicional 400g",
+    "preco": 7.75,
+    "opcoes": 4,
+    "url": "https://www.comper.com.br/categorias/padaria-e-confeitaria/paes",
+    "tamanho_g": 400
    }
   }
  }

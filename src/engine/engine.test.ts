@@ -3,12 +3,14 @@ import { INGREDIENTS } from '../data/ingredients'
 import { RECIPES } from '../data/recipes'
 import { BR_RECIPES } from '../data/recipes-br'
 import { EXTRA_RECIPES } from '../data/recipes-extra'
+import { FIT_RECIPES } from '../data/recipes-fit'
+import { PREP } from '../data/mealprep'
 import { analyze, isUsable } from './community'
 import { makeCatalog, recipeStats } from './catalog'
-import { eligibleRecipes, hasEquipment, whyNot } from './filters'
+import { eligibleRecipes, hasEquipment, isFit, whyNot } from './filters'
 import { formatAmount } from './format'
 import { parseRecipeText, toRecipe } from './importer'
-import { clearSlot, generatePlan, layoutChunks, normalize, planCost, seeded, setCovers, setRecipe, swapOptions } from './planner'
+import { clearSlot, generatePlan, layoutChunks, maxCoversFor, normalize, placeAt, planCost, seeded, setCovers, setRecipe, swapOptions } from './planner'
 import { buildList, groupByAisle, purchaseFor } from './shopping'
 import type { Plan, Profile } from './types'
 
@@ -224,6 +226,38 @@ describe('clássicos brasileiros', () => {
       for (const s of plan.slots) if (s.kind === 'cook') { total++; if (!cat.recipes[s.recipeId].source) br++ }
     }
     expect(br / total).toBeGreaterThan(0.6)
+  })
+})
+
+describe('marmitas e preparo em lote', () => {
+  it('toda receita marcada na lista de preparo existe', () => {
+    for (const id of Object.keys(PREP)) expect(cat.recipes[id], id).toBeDefined()
+  })
+  it('há marmitas fit suficientes (proteína alta, calorias controladas)', () => {
+    const fit = FIT_RECIPES.filter((r) => isFit(recipeStats(r, cat)))
+    expect(fit.length).toBeGreaterThanOrEqual(15)
+  })
+  it('modo marmita: poucos dias de cozinha, até 5 refeições só com pratos que congelam', () => {
+    const p = profile({ mealPrep: true, leftovers: true, cookDays: 2, meals: ['almoco', 'jantar'], budget: 500 })
+    for (let seed = 1; seed <= 10; seed++) {
+      const { plan } = generatePlan(p, cat, 1, { rng: seeded(seed) })
+      const cooks = plan.slots.flatMap((s) => (s.kind === 'cook' ? [s] : []))
+      expect(cooks.length).toBe(2)
+      for (const s of cooks) {
+        const r = cat.recipes[s.recipeId]
+        expect(r.prep, r.id).toBeDefined()
+        if (s.covers > 3) expect(r.prep, r.id).toBe('congela')
+      }
+      expect(cooks.reduce((a, s) => a + s.covers, 0)).toBe(10)
+    }
+  })
+  it('trocar um prato de freezer por um de geladeira limita a 3 refeições', () => {
+    const p = profile({ mealPrep: true, cookDays: 2 })
+    const { plan } = generatePlan(p, cat, 1, { rng: seeded(2) })
+    const i = plan.slots.findIndex((s) => s.kind === 'cook' && s.covers > 3)
+    const naoCongela = Object.values(cat.recipes).find((r) => r.prep === 'marmita')!
+    const swapped = placeAt(plan, i, naoCongela.id, maxCoversFor(naoCongela))
+    expect(swapped.slots[i]).toMatchObject({ kind: 'cook', covers: 3 })
   })
 })
 

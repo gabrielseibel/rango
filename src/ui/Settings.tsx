@@ -35,7 +35,7 @@ export function Settings({ onRedo }: { onRedo: () => void }) {
           <button className="btn sm ghost" onClick={onRedo}>Editar</button>
         </div>
         <p className="small muted">
-          {DIET_NAME[p.diet]} · {p.adults} {p.adults > 1 ? 'adultos' : 'adulto'}{p.kids ? ` e ${p.kids} ${p.kids > 1 ? 'crianças' : 'criança'}` : ''} · cozinha {p.cookDays}× por semana{p.leftovers ? ' com sobras' : ''}
+          {DIET_NAME[p.diet]} · {p.adults} {p.adults > 1 ? 'adultos' : 'adulto'}{p.kids ? ` e ${p.kids} ${p.kids > 1 ? 'crianças' : 'criança'}` : ''} · cozinha {p.cookDays}× por semana{p.mealPrep ? ' · faz marmitas' : p.leftovers ? ' com sobras' : ''}
         </p>
         <p className="small muted">Aparelhos: {p.equipment.map(equipName).join(', ') || 'nenhum'}</p>
         {(p.allergens.length > 0 || p.banned.length > 0) && <p className="small muted">Evita: {[...p.allergens, ...p.banned].join(', ')}</p>}

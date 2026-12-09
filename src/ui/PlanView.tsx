@@ -18,7 +18,7 @@ export function usePlanTotals() {
 }
 
 export function PlanView({ openRecipe, goList }: { openRecipe: (id: string, slot?: number) => void; goList: () => void }) {
-  const { state, dispatch, factor, regenerate } = useStore()
+  const { state, dispatch, cat, factor, regenerate } = useStore()
   const { plan, profile } = state
   const { total } = usePlanTotals()
   const [swapAt, setSwapAt] = useState<number | null>(null)
@@ -86,7 +86,7 @@ export function PlanView({ openRecipe, goList }: { openRecipe: (id: string, slot
           plan={plan}
           i={swapAt}
           onClose={() => setSwapAt(null)}
-          onPick={(id) => { setPlan(P.placeAt(plan, P.cookIndex(plan, swapAt) >= 0 ? P.cookIndex(plan, swapAt) : swapAt, id)); setSwapAt(null) }}
+          onPick={(id) => { setPlan(P.placeAt(plan, P.cookIndex(plan, swapAt) >= 0 ? P.cookIndex(plan, swapAt) : swapAt, id, P.maxCoversFor(cat.recipes[id]))); setSwapAt(null) }}
           onClear={() => { setPlan(P.clearSlot(plan, swapAt)); setSwapAt(null) }}
           factor={factor}
         />
@@ -136,7 +136,7 @@ function MealRow({ plan, i, slot, people, onOpen, onSwap, onCovers }: { plan: Pl
     )
   }
   const st = recipeStats(r, cat, factor)
-  const maxCovers = Math.min(P.MAX_COVERS, plan.slots.length - i)
+  const maxCovers = Math.min(P.maxCoversFor(r), plan.slots.length - i)
   return (
     <div className="meal">
       <span className="emo">{r.emoji}</span>
@@ -152,7 +152,7 @@ function MealRow({ plan, i, slot, people, onOpen, onSwap, onCovers }: { plan: Pl
         {maxCovers > 1 && (
           <div className="stack tight" style={{ alignItems: 'center', gap: 2 }}>
             <Stepper small label="refeições que rende" value={slot.covers} min={1} max={maxCovers} onChange={onCovers} />
-            <span className="rende">rende {slot.covers}×</span>
+            <span className="rende">rende {slot.covers}×{slot.covers > P.MAX_COVERS ? ` · 🧊 ${slot.covers - P.MAX_COVERS} no freezer` : ''}</span>
           </div>
         )}
       </div>

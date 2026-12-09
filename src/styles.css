@@ -114,6 +114,9 @@ p { margin: 0; }
   border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px;
   font-size: 14px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px;
 }
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chips.scroll .chip { flex: none; }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chip.danger[aria-pressed='true'] { background: var(--danger); border-color: var(--danger); color: #fff; }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
